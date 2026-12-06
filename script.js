@@ -1,5 +1,5 @@
 /* ==========================================
-   Sara Kino - Main JavaScript
+   KinoPortal - Main JavaScript
    Telegram Integration, Search, Filter, Modal & Adsterra Direct Link
    ========================================== */
 
