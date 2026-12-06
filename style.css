@@ -369,6 +369,56 @@ button {
     border-radius: 4px;
 }
 
+/* Card Action Buttons */
+.card-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border-color);
+}
+
+.card-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 7px 10px;
+    border-radius: var(--radius-sm);
+    font-size: 11px;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transition);
+    text-decoration: none;
+    border: none;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.card-btn-watch {
+    background-color: var(--accent-red);
+    color: #ffffff;
+}
+
+.card-btn-watch:hover {
+    background-color: #b80710;
+    box-shadow: 0 4px 12px rgba(229, 9, 20, 0.3);
+}
+
+.card-btn-download {
+    background-color: rgba(36, 161, 222, 0.12);
+    color: var(--telegram-blue);
+    border: 1px solid var(--telegram-blue);
+}
+
+.card-btn-download:hover {
+    background-color: var(--telegram-blue);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(36, 161, 222, 0.3);
+}
+
 .no-results {
     text-align: center;
     padding: 50px 20px;

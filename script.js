@@ -142,12 +142,18 @@ function renderMovies(movies) {
         const card = document.createElement("div");
         card.className = "movie-card";
 
+        const movieCode = movie.code || "101";
         const codeBadge = movie.code ? `#${movie.code}` : "#000";
         const qualityText = movie.quality || "HD";
         const ratingText = movie.rating || "8.5";
         const poster = movie.posterUrl || "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=500";
         const genre = movie.genre || "Kino";
         const year = movie.year || "2023";
+
+        const hasPlayerUrl = movie.playerUrl && movie.playerUrl.trim() !== "";
+        const downloadLink = (movie.downloadUrl && movie.downloadUrl.trim() !== "")
+            ? movie.downloadUrl
+            : `https://t.me/${BOT_USERNAME}?start=${movieCode}`;
 
         card.innerHTML = `
             <div class="movie-poster-wrap">
@@ -166,9 +172,39 @@ function renderMovies(movies) {
                         <span class="movie-genre">${genre}</span>
                     </div>
                 </div>
+                <div class="card-actions">
+                    ${hasPlayerUrl ? `
+                        <button class="card-btn card-btn-watch" type="button">
+                            <i class="fa-solid fa-play"></i> Online ko'rish
+                        </button>
+                    ` : ''}
+                    <a href="${downloadLink}" target="_blank" rel="noopener noreferrer" class="card-btn card-btn-download">
+                        <i class="fa-brands fa-telegram"></i> Telegramda yuklab olish
+                    </a>
+                </div>
             </div>
         `;
 
+        // Online ko'rish tugmasi hodisasi
+        const watchBtn = card.querySelector(".card-btn-watch");
+        if (watchBtn) {
+            watchBtn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                triggerAdsterraDirectLink();
+                openMovieModal(movie);
+            });
+        }
+
+        // Telegramda yuklab olish tugmasi hodisasi
+        const downloadBtn = card.querySelector(".card-btn-download");
+        if (downloadBtn) {
+            downloadBtn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                triggerAdsterraDirectLink();
+            });
+        }
+
+        // Kartochkaning o'zini bosganda modal ochish
         card.addEventListener("click", () => {
             triggerAdsterraDirectLink();
             openMovieModal(movie);
