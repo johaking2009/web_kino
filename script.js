@@ -342,11 +342,34 @@ document.addEventListener("keydown", (e) => {
 });
 
 // ==========================================
-// 7. ISHGA TUSHIRISH VA POLLING (30 SONIYA)
+// 7. REKLAMA BANNERINI KO'RINISHINI TEKSHIRISH
+// ==========================================
+function checkAdBannerVisibility() {
+    const adContainer = document.querySelector(".ad-container-top");
+    const adPlaceholder = document.getElementById("adBannerTop");
+    if (!adContainer || !adPlaceholder) return;
+
+    // Agar placeholder kodi o'zgartirilmagan bo'lsa ('YOUR_BANNER_KEY_HERE') yashiramiz
+    const isPlaceholderKey = adPlaceholder.innerHTML.includes("YOUR_BANNER_KEY_HERE");
+    const hasIframeOrImg = adPlaceholder.querySelector("iframe, img, div");
+
+    if (isPlaceholderKey || (!hasIframeOrImg && !adPlaceholder.children.length)) {
+        adContainer.style.display = "none";
+    } else {
+        adContainer.style.display = "flex";
+    }
+}
+
+// ==========================================
+// 8. ISHGA TUSHIRISH VA POLLING (30 SONIYA)
 // ==========================================
 document.addEventListener("DOMContentLoaded", () => {
     // Dastlabki yuklash
     fetchMoviesFromApi();
+
+    // Reklama bannerini tekshirish
+    checkAdBannerVisibility();
+    setTimeout(checkAdBannerVisibility, 2000);
 
     // Har 30 soniyada fonda avtomatik yangilash (polling)
     setInterval(() => {

@@ -168,21 +168,29 @@ button {
    Ad Containers
    ========================================== */
 .ad-container-top {
-    margin: 16px auto;
+    margin: 12px auto;
     text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    max-width: 100%;
 }
 
 .ad-placeholder {
-    background-color: var(--card-bg);
-    border: 1px dashed var(--border-color);
-    border-radius: var(--radius-sm);
-    padding: 12px;
-    color: var(--text-muted);
-    font-size: 12px;
-    min-height: 50px;
-    display: flex;
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 0 auto;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.ad-placeholder:empty {
+    display: none !important;
 }
 
 /* ==========================================
