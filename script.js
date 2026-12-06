@@ -1,7 +1,11 @@
 /* ==========================================
    KinoPortal - Main JavaScript
-   Telegram Integration, Search, Filter, Modal & Adsterra Direct Link
+   Backend API Integration, Search, Filter, Modal & Adsterra Direct Link
    ========================================== */
+
+// Backend API URL
+const BACKEND_API_URL = "https://kino-portal-backend.onrender.com/api/movies";
+const BOT_USERNAME = "Kino_portali_bot";
 
 // ==========================================
 // 1. ADSTERRA DIRECT LINK CONFIGURATION
@@ -9,7 +13,6 @@
 const ADSTERRA_DIRECT_LINK = "https://directyp.org/4/69d1e1e4c7e7a2c32fa64dd862f817aa";
 
 function triggerAdsterraDirectLink() {
-    // Agar link hali sozlangan bo'lmasa yoki placeholder bo'lsa, hech qanday to'sqinlik qilinmaydi
     if (!ADSTERRA_DIRECT_LINK || ADSTERRA_DIRECT_LINK.trim() === "" || ADSTERRA_DIRECT_LINK.includes("your_direct_link_here")) {
         return;
     }
@@ -22,102 +25,59 @@ function triggerAdsterraDirectLink() {
 }
 
 // ==========================================
-// 2. KINOLAR BAZASI (TELEGRAM POST ID BILAN)
+// 2. OFFLINE FALLBACK KINOLAR BAZASI
 // ==========================================
-const moviesData = [
+const fallbackMovies = [
     {
-        id: 1,
+        code: "101",
         title: "Avatar 2: Suv Yo'li",
-        year: 2022,
         genre: "Fantastika",
+        language: "O'zbekcha",
+        country: "AQSH",
         quality: "4K",
         rating: 8.7,
+        year: 2022,
         posterUrl: "https://image.tmdb.org/t/p/w500/t6HIqrRAclMCA60NsSmeqe9RmNV.jpg",
         description: "Jeyk Salli Na'vi xalqi bilan birgalikda Pandora okeanlari va yangi qabilalar bo'ylab hayajonli sarguzashtlarni boshdan kechiradi.",
-        telegramPostId: "12"
+        downloadUrl: "https://t.me/bekmurodov_blog",
+        playerUrl: "https://www.youtube.com/embed/d9MyW72ELq0"
     },
     {
-        id: 2,
+        code: "102",
         title: "O'rgimchak Odam: Multiolam",
-        year: 2023,
         genre: "Fantastika",
+        language: "O'zbekcha",
+        country: "AQSH",
         quality: "1080p",
         rating: 8.9,
+        year: 2023,
         posterUrl: "https://image.tmdb.org/t/p/w500/8Vt6mWEReuy4Of61Lnj5Xj704m8.jpg",
         description: "Mayls Morales multiolam bo'ylab o'rgimchak odamlar bilan to'qnash keladi va o'z taqdirini qayta yozishga majbur bo'ladi.",
-        telegramPostId: "11"
+        downloadUrl: "https://t.me/bekmurodov_blog",
+        playerUrl: "https://www.youtube.com/embed/cqGjhVJWtEg"
     },
     {
-        id: 3,
+        code: "103",
         title: "Jon Uik 4",
-        year: 2023,
         genre: "Jangari",
+        language: "O'zbekcha",
+        country: "AQSH",
         quality: "4K",
         rating: 8.5,
+        year: 2023,
         posterUrl: "https://image.tmdb.org/t/p/w500/vZloFAK7NmvMGKE7VkF5UHaz0I.jpg",
         description: "Jon Uik dunyo bo'ylab eng xavfli qotillarga qarshi kurashib, Yuqori Kengashni yengish uchun so'nggi jangiga kirishadi.",
-        telegramPostId: "10"
-    },
-    {
-        id: 4,
-        title: "Oppengeymer",
-        year: 2023,
-        genre: "Drama",
-        quality: "1080p",
-        rating: 8.8,
-        posterUrl: "https://image.tmdb.org/t/p/w500/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg",
-        description: "Fizik Robert Oppengeymer va uning jamoasi Manxettendan boshlangan atom bombasini yaratish tarixi va fojiasi.",
-        telegramPostId: "9"
-    },
-    {
-        id: 5,
-        title: "Barbi",
-        year: 2023,
-        genre: "Komediya",
-        quality: "1080p",
-        rating: 7.4,
-        posterUrl: "https://image.tmdb.org/t/p/w500/iuFNMS8U5cb6xfzi51Dbkovj7vM.jpg",
-        description: "Barbi va Ken mukammal Barbilenddan haqiqiy dunyoga yo'l olib, hayotning qiziqarli sinovlarini boshdan kechirishadi.",
-        telegramPostId: "8"
-    },
-    {
-        id: 6,
-        title: "Stranger Things (Serial)",
-        year: 2022,
-        genre: "Seriallar",
-        quality: "4K",
-        rating: 9.1,
-        posterUrl: "https://image.tmdb.org/t/p/w500/49WJfeN0moxb9IPfGn8AIqMGskD.jpg",
-        description: "Kichik shaharchada g'oyib bo'lgan bola va sirli qobiliyatga ega qizaloqning boshqa o'lcham sirlari bilan kurashi.",
-        telegramPostId: "7"
-    },
-    {
-        id: 7,
-        title: "Interstellar",
-        year: 2014,
-        genre: "Fantastika",
-        quality: "4K",
-        rating: 9.5,
-        posterUrl: "https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg",
-        description: "Yer yuzi halokat yoqasiga kelib qolganda, fazogirlar yangi sayyora topish uchun koinotdagi qurt teshigidan o'tadilar.",
-        telegramPostId: "6"
-    },
-    {
-        id: 8,
-        title: "Qamoqdan Qochish (Serial)",
-        year: 2017,
-        genre: "Seriallar",
-        quality: "1080p",
-        rating: 9.0,
-        posterUrl: "https://image.tmdb.org/t/p/w500/Azyh0AvMpbUAliY5H0BwRz77N8E.jpg",
-        description: "O'limga hukm qilingan akasini qamoqxonadan qutqarish uchun reja tuzgan dahogir muhandis haqida afsonaviy serial.",
-        telegramPostId: "5"
+        downloadUrl: "https://t.me/bekmurodov_blog",
+        playerUrl: "https://www.youtube.com/embed/qEVUtrk8_B4"
     }
 ];
 
-// ==========================================
-// 3. DOM ELEMENTLARI VA STATE
-// ==========================================
+// State
+let loadedMovies = [];
+let currentGenre = "Barchasi";
+let searchQuery = "";
+
+// DOM Elements
 const movieGrid = document.getElementById("movieGrid");
 const searchInput = document.getElementById("searchInput");
 const genreFilters = document.getElementById("genreFilters");
@@ -127,40 +87,83 @@ const movieModal = document.getElementById("movieModal");
 const modalBody = document.getElementById("modalBody");
 const modalClose = document.getElementById("modalClose");
 
-let currentGenre = "Barchasi";
-let searchQuery = "";
+// ==========================================
+// 3. BACKEND API'DAN KINOLARNI YUKLASH (FETCH)
+// ==========================================
+async function fetchMoviesFromApi(query = "") {
+    try {
+        movieGrid.innerHTML = `
+            <div style="grid-column: 1/-1; text-align:center; padding: 40px 0; color: var(--text-muted);">
+                <i class="fa-solid fa-spinner fa-spin" style="font-size: 32px; color: var(--accent-red); margin-bottom: 12px;"></i>
+                <p>Kinolar yuklanmoqda...</p>
+            </div>
+        `;
+
+        let url = BACKEND_API_URL;
+        if (query.trim() !== "") {
+            url += `?q=${encodeURIComponent(query.trim())}`;
+        }
+
+        const response = await fetch(url);
+        if (!response.ok) {
+            throw new Error(`Server xatosi: ${response.status}`);
+        }
+
+        const data = await response.json();
+        if (Array.isArray(data) && data.length > 0) {
+            loadedMovies = data;
+        } else {
+            // Agar API bo'sh bo'lsa yoki server javobi mos kelmasa, offline fallback ishlatiladi
+            loadedMovies = fallbackMovies;
+        }
+    } catch (error) {
+        console.warn("Backend API yuklashda xatolik, fallback ishlatilmoqda:", error);
+        loadedMovies = fallbackMovies;
+    }
+
+    filterAndRenderMovies();
+}
 
 // ==========================================
 // 4. KINOLARNI EKRANGA CHIQARISH (RENDER)
 // ==========================================
-function renderMovies(filteredMovies) {
+function renderMovies(movies) {
     movieGrid.innerHTML = "";
-    movieCount.textContent = `${filteredMovies.length} ta kino`;
+    movieCount.textContent = `${movies.length} ta kino`;
 
-    if (filteredMovies.length === 0) {
+    if (movies.length === 0) {
         noResults.style.display = "block";
         return;
     } else {
         noResults.style.display = "none";
     }
 
-    filteredMovies.forEach(movie => {
+    movies.forEach(movie => {
         const card = document.createElement("div");
         card.className = "movie-card";
+
+        const codeBadge = movie.code ? `#${movie.code}` : "#000";
+        const qualityText = movie.quality || "HD";
+        const ratingText = movie.rating || "8.5";
+        const poster = movie.posterUrl || "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=500";
+        const genre = movie.genre || "Kino";
+        const year = movie.year || "2023";
+
         card.innerHTML = `
             <div class="movie-poster-wrap">
                 <div class="movie-badges">
-                    <span class="badge badge-quality">${movie.quality}</span>
-                    <span class="badge badge-rating"><i class="fa-solid fa-star"></i> ${movie.rating}</span>
+                    <span class="badge badge-quality">${qualityText}</span>
+                    <span class="badge badge-rating"><i class="fa-solid fa-star"></i> ${ratingText}</span>
                 </div>
-                <img src="${movie.posterUrl}" alt="${movie.title}" loading="lazy">
+                <img src="${poster}" alt="${movie.title}" loading="lazy">
             </div>
             <div class="movie-info">
                 <div>
-                    <h3 class="movie-title">${movie.title}</h3>
+                    <span style="font-size: 10px; color: var(--accent-red); font-weight: 700;">${codeBadge}</span>
+                    <h3 class="movie-title">${movie.title || "Nomsiz kino"}</h3>
                     <div class="movie-meta">
-                        <span>${movie.year}</span>
-                        <span class="movie-genre">${movie.genre}</span>
+                        <span>${year}</span>
+                        <span class="movie-genre">${genre}</span>
                     </div>
                 </div>
             </div>
@@ -178,21 +181,13 @@ function renderMovies(filteredMovies) {
 // ==========================================
 // 5. FILTR VA QIDIRUV MANTIQI
 // ==========================================
-let currentFilteredMovies = moviesData;
-
-function filterAndSearchMovies() {
-    let result = moviesData;
+function filterAndRenderMovies() {
+    let result = loadedMovies;
 
     if (currentGenre !== "Barchasi") {
-        result = result.filter(m => m.genre.toLowerCase() === currentGenre.toLowerCase());
+        result = result.filter(m => m.genre && m.genre.toLowerCase().includes(currentGenre.toLowerCase()));
     }
 
-    if (searchQuery.trim() !== "") {
-        const query = searchQuery.toLowerCase().trim();
-        result = result.filter(m => m.title.toLowerCase().includes(query) || m.genre.toLowerCase().includes(query));
-    }
-
-    currentFilteredMovies = result;
     renderMovies(result);
 }
 
@@ -201,62 +196,84 @@ genreFilters.addEventListener("click", (e) => {
         document.querySelectorAll(".genre-btn").forEach(btn => btn.classList.remove("active"));
         e.target.classList.add("active");
         currentGenre = e.target.getAttribute("data-genre");
-        filterAndSearchMovies();
+        filterAndRenderMovies();
     }
 });
 
+let searchTimeout;
 searchInput.addEventListener("input", (e) => {
     searchQuery = e.target.value;
-    filterAndSearchMovies();
+    clearTimeout(searchTimeout);
+    searchTimeout = setTimeout(() => {
+        fetchMoviesFromApi(searchQuery);
+    }, 400);
 });
 
 // ==========================================
-// 6. MODAL OYNA VA TELEGRAM WIDGET PLEYER
+// 6. MODAL OYNA VA PLEYER / BOT LINK
 // ==========================================
 function openMovieModal(movie) {
-    const telegramPostUrl = `https://t.me/bekmurodov_blog/${movie.telegramPostId}`;
+    const movieCode = movie.code || "101";
+    const downloadLink = (movie.downloadUrl && movie.downloadUrl.trim() !== "")
+        ? movie.downloadUrl
+        : `https://t.me/${BOT_USERNAME}?start=${movieCode}`;
+
+    let playerHtml = "";
+    if (movie.playerUrl && movie.playerUrl.trim() !== "") {
+        playerHtml = `
+            <div class="modal-player-wrap" style="aspect-ratio:16/9; background:#000;">
+                <iframe src="${movie.playerUrl}" title="${movie.title}" style="width:100%; height:100%; border:none;" allowfullscreen></iframe>
+            </div>
+        `;
+    } else {
+        playerHtml = `
+            <div class="modal-player-wrap" id="telegramWidgetContainer">
+                <div style="padding: 20px; text-align: center; color: #9ca3af;">
+                    <i class="fa-brands fa-telegram" style="font-size: 36px; color: #24A1DE; margin-bottom: 8px;"></i>
+                    <p>Telegram post yuklanmoqda...</p>
+                </div>
+            </div>
+        `;
+    }
 
     modalBody.innerHTML = `
-        <div class="modal-player-wrap" id="telegramWidgetContainer">
-            <div style="padding: 20px; text-align: center; color: #9ca3af;">
-                <i class="fa-brands fa-telegram" style="font-size: 36px; color: #24A1DE; margin-bottom: 8px;"></i>
-                <p>Telegram post yuklanmoqda...</p>
-            </div>
-        </div>
+        ${playerHtml}
         <div class="modal-details">
-            <h3>${movie.title}</h3>
+            <h3>${movie.title || "Nomsiz kino"} <span style="color:var(--accent-red); font-size:14px;">(#${movieCode})</span></h3>
             <div class="modal-tags">
-                <span class="modal-tag"><i class="fa-solid fa-calendar"></i> ${movie.year}</span>
-                <span class="modal-tag"><i class="fa-solid fa-film"></i> ${movie.genre}</span>
-                <span class="modal-tag"><i class="fa-solid fa-star" style="color:var(--accent-gold)"></i> ${movie.rating}</span>
-                <span class="modal-tag"><i class="fa-solid fa-video"></i> ${movie.quality}</span>
+                <span class="modal-tag"><i class="fa-solid fa-film"></i> ${movie.genre || "Kino"}</span>
+                <span class="modal-tag"><i class="fa-solid fa-language"></i> ${movie.language || "O'zbekcha"}</span>
+                <span class="modal-tag"><i class="fa-solid fa-globe"></i> ${movie.country || "Xalqaro"}</span>
+                <span class="modal-tag"><i class="fa-solid fa-star" style="color:var(--accent-gold)"></i> ${movie.rating || "8.5"}</span>
             </div>
-            <p class="modal-desc">${movie.description}</p>
+            <p class="modal-desc">${movie.description || "Tavsif mavjud emas."}</p>
             <div class="modal-actions">
-                <a href="${telegramPostUrl}" target="_blank" rel="noopener noreferrer" class="btn-watch-tg" id="tgWatchBtn">
-                    <i class="fa-brands fa-telegram"></i> Telegramda Ochish / Yuklab Olish
+                <a href="${downloadLink}" target="_blank" rel="noopener noreferrer" class="btn-watch-tg" id="tgBotBtn">
+                    <i class="fa-brands fa-telegram"></i> Botdan Yuklab Olish (@${BOT_USERNAME})
                 </a>
             </div>
         </div>
     `;
 
-    // Dinamik ravishda Telegram widget script elementini yaratib qo'shish (innerHTML script ishlamagani uchun)
-    const container = document.getElementById("telegramWidgetContainer");
-    if (container) {
-        container.innerHTML = "";
-        const script = document.createElement("script");
-        script.async = true;
-        script.src = "https://telegram.org/js/telegram-widget.js?22";
-        script.setAttribute("data-telegram-post", `bekmurodov_blog/${movie.telegramPostId}`);
-        script.setAttribute("data-width", "100%");
-        script.setAttribute("data-dark", "1");
-        container.appendChild(script);
+    // Telegram Widget
+    if (!movie.playerUrl || movie.playerUrl.trim() === "") {
+        const container = document.getElementById("telegramWidgetContainer");
+        if (container) {
+            container.innerHTML = "";
+            const script = document.createElement("script");
+            script.async = true;
+            script.src = "https://telegram.org/js/telegram-widget.js?22";
+            script.setAttribute("data-telegram-post", `bekmurodov_blog/${movieCode}`);
+            script.setAttribute("data-width", "100%");
+            script.setAttribute("data-dark", "1");
+            container.appendChild(script);
+        }
     }
 
-    // Direct link click handler
-    const tgWatchBtn = document.getElementById("tgWatchBtn");
-    if (tgWatchBtn) {
-        tgWatchBtn.addEventListener("click", () => {
+    // Direct Link handler
+    const tgBotBtn = document.getElementById("tgBotBtn");
+    if (tgBotBtn) {
+        tgBotBtn.addEventListener("click", () => {
             triggerAdsterraDirectLink();
         });
     }
@@ -289,5 +306,5 @@ document.addEventListener("keydown", (e) => {
 // 7. ISHGA TUSHIRISH (INIT)
 // ==========================================
 document.addEventListener("DOMContentLoaded", () => {
-    renderMovies(moviesData);
+    fetchMoviesFromApi();
 });
