@@ -6,7 +6,7 @@
 // ==========================================
 // 1. ADSTERRA DIRECT LINK CONFIGURATION
 // ==========================================
-const ADSTERRA_DIRECT_LINK = "https://www.profitablecpmrate.com/your_direct_link_here";
+const ADSTERRA_DIRECT_LINK = "https://directyp.org/4/69d1e1e4c7e7a2c32fa64dd862f817aa";
 
 function triggerAdsterraDirectLink() {
     // Agar link hali sozlangan bo'lmasa yoki placeholder bo'lsa, hech qanday to'sqinlik qilinmaydi
