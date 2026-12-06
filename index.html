@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kino Portal - Eng Sara Kinolar va Seriallar O'zbek Tilida</title>
+    <meta name="description" content="Telegram kanallar uchun maxsus tayyorlangan tezkor va zamonaviy Kino Portal. Yangi kinolar, seriallar, jangari, fantastika va komediyalar HD formatda.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ADSTERRA_SOCIAL_BAR_CODE -->
+    <!-- Place your Adsterra Social Bar script here -->
+    <div id="adsterra-social-bar"></div>
+
+    <!-- Top Header / Navbar -->
+    <header class="navbar">
+        <div class="container navbar-container">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-film"></i> Kino<span>Portal</span>
+            </a>
+
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="searchInput" placeholder="Kino nomi bo'yicha qidirish..." autocomplete="off">
+            </div>
+
+            <a href="https://t.me/your_telegram_channel" target="_blank" class="telegram-header-btn">
+                <i class="fa-brands fa-telegram"></i> <span>Kanalimiz</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- ADSTERRA_BANNER_728x90 -->
+    <div class="container ad-container-top">
+        <!-- Banner Ad Code Placeholder -->
+        <div class="ad-placeholder">
+            <span>Reklama (728x90 / Responsive)</span>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container main-content">
+        <!-- Genre Filters -->
+        <section class="genres-section">
+            <div class="genres-scroll" id="genreFilters">
+                <button class="genre-btn active" data-genre="Barchasi">Barchasi</button>
+                <button class="genre-btn" data-genre="Jangari">Jangari</button>
+                <button class="genre-btn" data-genre="Fantastika">Fantastika</button>
+                <button class="genre-btn" data-genre="Drama">Drama</button>
+                <button class="genre-btn" data-genre="Komediya">Komediya</button>
+                <button class="genre-btn" data-genre="Qo'rqinchli">Qo'rqinchli</button>
+                <button class="genre-btn" data-genre="Seriallar">Seriallar</button>
+            </div>
+        </section>
+
+        <!-- ADSTERRA_NATIVE_BANNER -->
+        <div class="ad-container-native">
+            <!-- Native Banner Ad Code Placeholder -->
+            <div class="ad-placeholder-native">
+                <span>Native Reklama Bloki</span>
+            </div>
+        </div>
+
+        <!-- Movies Section -->
+        <section class="movies-section">
+            <div class="section-title">
+                <h2><i class="fa-solid fa-fire text-accent"></i> Ommabop Kinolar va Seriallar</h2>
+                <span id="movieCount" class="movie-count">10 ta kino</span>
+            </div>
+
+            <div class="movie-grid" id="movieGrid">
+                <!-- Movie cards will be dynamically injected via script.js -->
+            </div>
+
+            <div id="noResults" class="no-results" style="display: none;">
+                <i class="fa-solid fa-face-sad-tear"></i>
+                <p>Hech qanday kino topilmadi. Boshqa so'z bilan izlab ko'ring!</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Movie Watch Modal -->
+    <div id="movieModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-body" id="modalBody">
+                <!-- Dynamically filled by script.js -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <i class="fa-solid fa-film"></i> <span>KinoPortal</span> &copy; 2026. Barcha huquqlar himoyalangan.
+            </div>
+            <p class="footer-desc">Telegram foydalanuvchilari uchun eng tezkor va qulay kino platformasi. GitHub & Vercel orqali deploy qilingan.</p>
+            <div class="footer-links">
+                <a href="https://t.me/your_telegram_channel" target="_blank"><i class="fa-brands fa-telegram"></i> Telegram Kanal</a>
+                <a href="#"><i class="fa-solid fa-shield-halved"></i> Maxfiylik siyosati</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
