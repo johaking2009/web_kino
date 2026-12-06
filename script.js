@@ -149,7 +149,10 @@ function renderMovies(movies) {
         const codeBadge = movie.code ? `#${movie.code}` : "#000";
         const qualityText = movie.quality || "HD";
         const ratingText = movie.rating || "8.5";
-        const poster = movie.posterUrl || "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=500";
+        const fallbackPoster = "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=500";
+        const poster = (movie.imageUrl && movie.imageUrl.trim() !== "")
+            ? movie.imageUrl
+            : (movie.posterUrl || fallbackPoster);
         const genre = movie.genre || "Kino";
         const year = movie.year || "2023";
 
@@ -164,7 +167,7 @@ function renderMovies(movies) {
                     <span class="badge badge-quality">${qualityText}</span>
                     <span class="badge badge-rating"><i class="fa-solid fa-star"></i> ${ratingText}</span>
                 </div>
-                <img src="${poster}" alt="${movie.title}" loading="lazy">
+                <img src="${poster}" alt="${movie.title}" loading="lazy" onerror="this.onerror=null; this.src='${fallbackPoster}';">
             </div>
             <div class="movie-info">
                 <div>
