@@ -217,8 +217,11 @@ function openMovieModal(movie) {
     const telegramPostUrl = `https://t.me/sara_kino_bizda/${movie.telegramPostId}`;
 
     modalBody.innerHTML = `
-        <div class="modal-player-wrap">
-            <script async src="https://telegram.org/js/telegram-widget.js?22" data-telegram-post="sara_kino_bizda/${movie.telegramPostId}" data-width="100%" data-dark="1"></script>
+        <div class="modal-player-wrap" id="telegramWidgetContainer">
+            <div style="padding: 20px; text-align: center; color: #9ca3af;">
+                <i class="fa-brands fa-telegram" style="font-size: 36px; color: #24A1DE; margin-bottom: 8px;"></i>
+                <p>Telegram post yuklanmoqda...</p>
+            </div>
         </div>
         <div class="modal-details">
             <h3>${movie.title}</h3>
@@ -230,12 +233,33 @@ function openMovieModal(movie) {
             </div>
             <p class="modal-desc">${movie.description}</p>
             <div class="modal-actions">
-                <a href="${telegramPostUrl}" target="_blank" rel="noopener noreferrer" class="btn-watch-tg" onclick="triggerAdsterraDirectLink()">
+                <a href="${telegramPostUrl}" target="_blank" rel="noopener noreferrer" class="btn-watch-tg" id="tgWatchBtn">
                     <i class="fa-brands fa-telegram"></i> Telegramda Ochish / Yuklab Olish
                 </a>
             </div>
         </div>
     `;
+
+    // Dinamik ravishda Telegram widget script elementini yaratib qo'shish (innerHTML script ishlamagani uchun)
+    const container = document.getElementById("telegramWidgetContainer");
+    if (container) {
+        container.innerHTML = "";
+        const script = document.createElement("script");
+        script.async = true;
+        script.src = "https://telegram.org/js/telegram-widget.js?22";
+        script.setAttribute("data-telegram-post", `sara_kino_bizda/${movie.telegramPostId}`);
+        script.setAttribute("data-width", "100%");
+        script.setAttribute("data-dark", "1");
+        container.appendChild(script);
+    }
+
+    // Direct link click handler
+    const tgWatchBtn = document.getElementById("tgWatchBtn");
+    if (tgWatchBtn) {
+        tgWatchBtn.addEventListener("click", () => {
+            triggerAdsterraDirectLink();
+        });
+    }
 
     movieModal.classList.add("active");
     document.body.style.overflow = "hidden";
