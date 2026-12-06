@@ -90,14 +90,16 @@ const modalClose = document.getElementById("modalClose");
 // ==========================================
 // 3. BACKEND API'DAN KINOLARNI YUKLASH (FETCH)
 // ==========================================
-async function fetchMoviesFromApi(query = "") {
+async function fetchMoviesFromApi(query = "", isSilent = false) {
     try {
-        movieGrid.innerHTML = `
-            <div style="grid-column: 1/-1; text-align:center; padding: 40px 0; color: var(--text-muted);">
-                <i class="fa-solid fa-spinner fa-spin" style="font-size: 32px; color: var(--accent-red); margin-bottom: 12px;"></i>
-                <p>Kinolar yuklanmoqda...</p>
-            </div>
-        `;
+        if (!isSilent && loadedMovies.length === 0) {
+            movieGrid.innerHTML = `
+                <div style="grid-column: 1/-1; text-align:center; padding: 40px 0; color: var(--text-muted);">
+                    <i class="fa-solid fa-spinner fa-spin" style="font-size: 32px; color: var(--accent-red); margin-bottom: 12px;"></i>
+                    <p>Kinolar yuklanmoqda...</p>
+                </div>
+            `;
+        }
 
         let url = BACKEND_API_URL;
         if (query.trim() !== "") {
@@ -110,15 +112,16 @@ async function fetchMoviesFromApi(query = "") {
         }
 
         const data = await response.json();
-        if (Array.isArray(data) && data.length > 0) {
-            loadedMovies = data;
+        if (Array.isArray(data)) {
+            loadedMovies = data.length > 0 ? data : [];
         } else {
-            // Agar API bo'sh bo'lsa yoki server javobi mos kelmasa, offline fallback ishlatiladi
             loadedMovies = fallbackMovies;
         }
     } catch (error) {
         console.warn("Backend API yuklashda xatolik, fallback ishlatilmoqda:", error);
-        loadedMovies = fallbackMovies;
+        if (loadedMovies.length === 0) {
+            loadedMovies = fallbackMovies;
+        }
     }
 
     filterAndRenderMovies();
@@ -339,8 +342,14 @@ document.addEventListener("keydown", (e) => {
 });
 
 // ==========================================
-// 7. ISHGA TUSHIRISH (INIT)
+// 7. ISHGA TUSHIRISH VA POLLING (30 SONIYA)
 // ==========================================
 document.addEventListener("DOMContentLoaded", () => {
+    // Dastlabki yuklash
     fetchMoviesFromApi();
+
+    // Har 30 soniyada fonda avtomatik yangilash (polling)
+    setInterval(() => {
+        fetchMoviesFromApi(searchQuery, true);
+    }, 30000);
 });
