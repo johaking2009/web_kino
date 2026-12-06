@@ -1,5 +1,5 @@
 /* ==========================================
-   KinoPortal - Cinematic Dark Theme CSS
+   Sara Kino - Cinematic Dark Theme CSS
    Mobile-First & Fully Responsive
    ========================================== */
 
@@ -9,11 +9,12 @@
     --card-hover: #1e1e24;
     --accent-red: #e50914;
     --accent-gold: #f5c518;
+    --telegram-blue: #24A1DE;
     --text-main: #ffffff;
     --text-muted: #9ca3af;
     --border-color: #26262e;
-    --navbar-bg: rgba(10, 10, 12, 0.9);
-    --modal-bg: rgba(14, 14, 18, 0.95);
+    --navbar-bg: rgba(10, 10, 12, 0.92);
+    --modal-bg: rgba(14, 14, 18, 0.96);
     --radius-sm: 8px;
     --radius-md: 12px;
     --radius-lg: 16px;
@@ -70,7 +71,7 @@ button {
     border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-    background: var(--accent-red);
+    background: var(--telegram-blue);
 }
 
 /* ==========================================
@@ -95,7 +96,7 @@ button {
 }
 
 .logo {
-    font-size: 20px;
+    font-size: 18px;
     font-weight: 800;
     color: var(--text-main);
     display: flex;
@@ -109,13 +110,13 @@ button {
 }
 
 .logo span {
-    color: var(--accent-red);
+    color: var(--telegram-blue);
 }
 
 .search-box {
     position: relative;
     flex: 1;
-    max-width: 450px;
+    max-width: 420px;
 }
 
 .search-icon {
@@ -140,16 +141,16 @@ button {
 
 .search-box input:focus {
     outline: none;
-    border-color: var(--accent-red);
-    box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.15);
+    border-color: var(--telegram-blue);
+    box-shadow: 0 0 0 3px rgba(36, 161, 222, 0.15);
 }
 
 .telegram-header-btn {
-    background: linear-gradient(135deg, #0088cc, #005f9e);
+    background: linear-gradient(135deg, #24A1DE, #1b85ba);
     color: #fff;
     padding: 8px 14px;
     border-radius: 30px;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 600;
     display: flex;
     align-items: center;
@@ -160,7 +161,7 @@ button {
 
 .telegram-header-btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0, 136, 204, 0.3);
+    box-shadow: 0 4px 14px rgba(36, 161, 222, 0.4);
 }
 
 /* ==========================================
@@ -178,24 +179,10 @@ button {
     padding: 12px;
     color: var(--text-muted);
     font-size: 12px;
-    min-height: 60px;
+    min-height: 50px;
     display: flex;
     align-items: center;
     justify-content: center;
-}
-
-.ad-container-native {
-    margin: 16px 0;
-}
-
-.ad-placeholder-native {
-    background-color: var(--card-bg);
-    border: 1px dashed var(--border-color);
-    border-radius: var(--radius-sm);
-    padding: 16px;
-    color: var(--text-muted);
-    font-size: 12px;
-    text-align: center;
 }
 
 /* ==========================================
@@ -230,10 +217,10 @@ button {
 }
 
 .genre-btn:hover, .genre-btn.active {
-    background-color: var(--accent-red);
+    background-color: var(--telegram-blue);
     color: #fff;
-    border-color: var(--accent-red);
-    box-shadow: 0 4px 12px rgba(229, 9, 20, 0.3);
+    border-color: var(--telegram-blue);
+    box-shadow: 0 4px 12px rgba(36, 161, 222, 0.3);
 }
 
 /* ==========================================
@@ -251,7 +238,7 @@ button {
 }
 
 .section-title h2 {
-    font-size: 18px;
+    font-size: 17px;
     font-weight: 700;
     display: flex;
     align-items: center;
@@ -262,8 +249,12 @@ button {
     color: var(--accent-red);
 }
 
+.text-tg {
+    color: var(--telegram-blue);
+}
+
 .movie-count {
-    font-size: 12px;
+    font-size: 11px;
     color: var(--text-muted);
     background-color: var(--card-bg);
     padding: 4px 10px;
@@ -290,7 +281,7 @@ button {
 
 .movie-card:hover {
     transform: translateY(-4px);
-    border-color: rgba(229, 9, 20, 0.5);
+    border-color: rgba(36, 161, 222, 0.5);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
     background-color: var(--card-hover);
 }
@@ -333,7 +324,7 @@ button {
 }
 
 .badge-quality {
-    background-color: var(--accent-red);
+    background-color: var(--telegram-blue);
     color: #fff;
 }
 
@@ -355,7 +346,7 @@ button {
 }
 
 .movie-title {
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 600;
     margin-bottom: 4px;
     display: -webkit-box;
@@ -380,14 +371,57 @@ button {
 
 .no-results {
     text-align: center;
-    padding: 60px 20px;
+    padding: 50px 20px;
     color: var(--text-muted);
 }
 
 .no-results i {
-    font-size: 48px;
-    margin-bottom: 12px;
-    color: var(--accent-red);
+    font-size: 44px;
+    margin-bottom: 10px;
+    color: var(--telegram-blue);
+}
+
+/* ==========================================
+   Telegram Feed Section
+   ========================================== */
+.telegram-feed-section {
+    margin-top: 40px;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+}
+
+.section-subtitle {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+}
+
+.view-all-tg {
+    font-size: 12px;
+    color: var(--telegram-blue);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.view-all-tg:hover {
+    text-decoration: underline;
+}
+
+.telegram-widgets-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+.tg-widget-card {
+    background-color: #0e0e12;
+    border-radius: var(--radius-md);
+    padding: 10px;
+    border: 1px solid var(--border-color);
 }
 
 /* ==========================================
@@ -399,7 +433,7 @@ button {
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0, 0, 0, 0.85);
+    background-color: rgba(0, 0, 0, 0.88);
     backdrop-filter: blur(8px);
     z-index: 2000;
     display: flex;
@@ -421,11 +455,11 @@ button {
     border: 1px solid var(--border-color);
     border-radius: var(--radius-lg);
     width: 100%;
-    max-width: 800px;
-    max-height: 90vh;
+    max-width: 650px;
+    max-height: 92vh;
     overflow-y: auto;
     position: relative;
-    transform: scale(0.9);
+    transform: scale(0.92);
     transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -459,23 +493,16 @@ button {
 }
 
 .modal-player-wrap {
-    position: relative;
     width: 100%;
-    aspect-ratio: 16/9;
     background-color: #000;
     border-radius: var(--radius-md);
     overflow: hidden;
     margin-bottom: 16px;
-}
-
-.modal-player-wrap iframe {
-    width: 100%;
-    height: 100%;
-    border: none;
+    min-height: 300px;
 }
 
 .modal-details h3 {
-    font-size: 20px;
+    font-size: 18px;
     font-weight: 700;
     margin-bottom: 8px;
 }
@@ -510,12 +537,12 @@ button {
 
 .btn-watch-tg {
     flex: 1;
-    background: linear-gradient(135deg, #0088cc, #005f9e);
+    background: linear-gradient(135deg, #24A1DE, #1b85ba);
     color: #fff;
     padding: 12px 20px;
     border-radius: var(--radius-md);
     font-weight: 600;
-    font-size: 14px;
+    font-size: 13px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -526,6 +553,7 @@ button {
 .btn-watch-tg:hover {
     opacity: 0.9;
     transform: translateY(-2px);
+    box-shadow: 0 4px 14px rgba(36, 161, 222, 0.4);
 }
 
 /* ==========================================
@@ -535,7 +563,7 @@ button {
     background-color: var(--card-bg);
     border-top: 1px solid var(--border-color);
     padding: 30px 0;
-    margin-top: 60px;
+    margin-top: 50px;
     text-align: center;
 }
 
@@ -548,31 +576,36 @@ button {
 
 .footer-brand {
     font-weight: 700;
-    font-size: 16px;
+    font-size: 15px;
     display: flex;
     align-items: center;
     gap: 6px;
 }
 
 .footer-brand span {
-    color: var(--accent-red);
+    color: var(--telegram-blue);
 }
 
 .footer-desc {
     font-size: 12px;
     color: var(--text-muted);
-    max-width: 500px;
+    max-width: 480px;
 }
 
 .footer-links {
     display: flex;
     gap: 16px;
     font-size: 13px;
-    margin-top: 8px;
+    margin-top: 6px;
+}
+
+.footer-tg-link {
+    color: var(--telegram-blue);
+    font-weight: 600;
 }
 
 .footer-links a:hover {
-    color: var(--accent-red);
+    color: var(--text-main);
 }
 
 /* ==========================================
@@ -582,6 +615,9 @@ button {
     .movie-grid {
         grid-template-columns: repeat(3, 1fr);
         gap: 16px;
+    }
+    .telegram-widgets-grid {
+        grid-template-columns: repeat(2, 1fr);
     }
 }
 
