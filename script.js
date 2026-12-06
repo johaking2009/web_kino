@@ -342,22 +342,46 @@ document.addEventListener("keydown", (e) => {
 });
 
 // ==========================================
-// 7. REKLAMA BANNERINI KO'RINISHINI TEKSHIRISH
+// 7. REKLAMA BANNERINI AVTOMATIK ANIQLASH VA KO'RSATISH
 // ==========================================
-function checkAdBannerVisibility() {
+function observeAdBanner() {
     const adContainer = document.querySelector(".ad-container-top");
     const adPlaceholder = document.getElementById("adBannerTop");
     if (!adContainer || !adPlaceholder) return;
 
-    // Agar placeholder kodi o'zgartirilmagan bo'lsa ('YOUR_BANNER_KEY_HERE') yashiramiz
+    // Agar placeholder kodi o'zgartirilmagan bo'lsa derhol yashiramiz
     const isPlaceholderKey = adPlaceholder.innerHTML.includes("YOUR_BANNER_KEY_HERE");
-    const hasIframeOrImg = adPlaceholder.querySelector("iframe, img, div");
-
-    if (isPlaceholderKey || (!hasIframeOrImg && !adPlaceholder.children.length)) {
+    if (isPlaceholderKey) {
         adContainer.style.display = "none";
-    } else {
-        adContainer.style.display = "flex";
+        return;
     }
+
+    const checkAndToggle = () => {
+        const hasIframeOrContent = adPlaceholder.querySelector("iframe") || adPlaceholder.querySelector("img");
+        if (hasIframeOrContent) {
+            adContainer.style.display = "flex";
+            return true;
+        }
+        return false;
+    };
+
+    if (checkAndToggle()) return;
+
+    // Mutatsiya kuzatuvchisi (Adsterra skripti iframe qo'shishi bilan avtomatik ko'rsatadi)
+    const observer = new MutationObserver((mutations, obs) => {
+        if (checkAndToggle()) {
+            obs.disconnect();
+        }
+    });
+
+    observer.observe(adPlaceholder, { childList: true, subtree: true });
+
+    // Fallback: 3 sekunddan so'ng ham iframe chiqmasa yashirin qoldirish
+    setTimeout(() => {
+        if (!checkAndToggle()) {
+            adContainer.style.display = "none";
+        }
+    }, 3000);
 }
 
 // ==========================================
@@ -367,9 +391,8 @@ document.addEventListener("DOMContentLoaded", () => {
     // Dastlabki yuklash
     fetchMoviesFromApi();
 
-    // Reklama bannerini tekshirish
-    checkAdBannerVisibility();
-    setTimeout(checkAdBannerVisibility, 2000);
+    // Reklama bannerini kuzatish va ko'rsatish
+    observeAdBanner();
 
     // Har 30 soniyada fonda avtomatik yangilash (polling)
     setInterval(() => {

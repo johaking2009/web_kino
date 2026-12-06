@@ -170,7 +170,7 @@ button {
 .ad-container-top {
     margin: 12px auto;
     text-align: center;
-    display: flex;
+    display: none; /* Boshlanishiga yashirin, ad yuklanganda js ochadi */
     justify-content: center;
     align-items: center;
     overflow: hidden;
@@ -187,6 +187,14 @@ button {
     justify-content: center;
     max-width: 100%;
     overflow: hidden;
+}
+
+.ad-placeholder iframe,
+.ad-placeholder img {
+    max-width: 100% !important;
+    height: auto !important;
+    display: block;
+    margin: 0 auto;
 }
 
 .ad-placeholder:empty {
