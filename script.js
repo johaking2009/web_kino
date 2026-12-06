@@ -214,7 +214,7 @@ searchInput.addEventListener("input", (e) => {
 // 6. MODAL OYNA VA TELEGRAM WIDGET PLEYER
 // ==========================================
 function openMovieModal(movie) {
-    const telegramPostUrl = `https://t.me/sara_kino_bizda/${movie.telegramPostId}`;
+    const telegramPostUrl = `https://t.me/bekmurodov_blog/${movie.telegramPostId}`;
 
     modalBody.innerHTML = `
         <div class="modal-player-wrap" id="telegramWidgetContainer">
@@ -247,7 +247,7 @@ function openMovieModal(movie) {
         const script = document.createElement("script");
         script.async = true;
         script.src = "https://telegram.org/js/telegram-widget.js?22";
-        script.setAttribute("data-telegram-post", `sara_kino_bizda/${movie.telegramPostId}`);
+        script.setAttribute("data-telegram-post", `bekmurodov_blog/${movie.telegramPostId}`);
         script.setAttribute("data-width", "100%");
         script.setAttribute("data-dark", "1");
         container.appendChild(script);
