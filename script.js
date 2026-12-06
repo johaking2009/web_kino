@@ -9,7 +9,10 @@
 const ADSTERRA_DIRECT_LINK = "https://www.profitablecpmrate.com/your_direct_link_here";
 
 function triggerAdsterraDirectLink() {
-    if (!ADSTERRA_DIRECT_LINK || ADSTERRA_DIRECT_LINK.includes("your_direct_link_here")) return;
+    // Agar link hali sozlangan bo'lmasa yoki placeholder bo'lsa, hech qanday to'sqinlik qilinmaydi
+    if (!ADSTERRA_DIRECT_LINK || ADSTERRA_DIRECT_LINK.trim() === "" || ADSTERRA_DIRECT_LINK.includes("your_direct_link_here")) {
+        return;
+    }
 
     const hasShownAd = sessionStorage.getItem("adsterra_shown");
     if (!hasShownAd) {
@@ -227,7 +230,7 @@ function openMovieModal(movie) {
             </div>
             <p class="modal-desc">${movie.description}</p>
             <div class="modal-actions">
-                <a href="${telegramPostUrl}" target="_blank" class="btn-watch-tg" onclick="triggerAdsterraDirectLink()">
+                <a href="${telegramPostUrl}" target="_blank" rel="noopener noreferrer" class="btn-watch-tg" onclick="triggerAdsterraDirectLink()">
                     <i class="fa-brands fa-telegram"></i> Telegramda Ochish / Yuklab Olish
                 </a>
             </div>
@@ -259,7 +262,7 @@ document.addEventListener("keydown", (e) => {
 });
 
 // ==========================================
-// 7. ISHGA TUSHIRish (INIT)
+// 7. ISHGA TUSHIRISH (INIT)
 // ==========================================
 document.addEventListener("DOMContentLoaded", () => {
     renderMovies(moviesData);
