@@ -37,7 +37,8 @@ const fallbackMovies = [
         quality: "4K",
         rating: 8.7,
         year: 2022,
-        posterUrl: "https://image.tmdb.org/t/p/w500/t6HIqrRAclMCA60NsSmeqe9RmNV.jpg",
+        part: "2",
+        imageUrl: "https://image.tmdb.org/t/p/w500/t6HIqrRAclMCA60NsSmeqe9RmNV.jpg",
         description: "Jeyk Salli Na'vi xalqi bilan birgalikda Pandora okeanlari va yangi qabilalar bo'ylab hayajonli sarguzashtlarni boshdan kechiradi.",
         downloadUrl: "https://t.me/kino_portal_uz",
         playerUrl: "https://www.youtube.com/embed/d9MyW72ELq0"
@@ -50,7 +51,9 @@ const fallbackMovies = [
         country: "AQSH",
         quality: "1080p",
         rating: 8.9,
-        posterUrl: "https://image.tmdb.org/t/p/w500/8Vt6mWEReuy4Of61Lnj5Xj704m8.jpg",
+        year: 2023,
+        part: "1",
+        imageUrl: "https://image.tmdb.org/t/p/w500/8Vt6mWEReuy4Of61Lnj5Xj704m8.jpg",
         description: "Mayls Morales multiolam bo'ylab o'rgimchak odamlar bilan to'qnash keladi va o'z taqdirini qayta yozishga majbur bo'ladi.",
         downloadUrl: "https://t.me/kino_portal_uz",
         playerUrl: "https://www.youtube.com/embed/cqGjhVJWtEg"
@@ -63,7 +66,9 @@ const fallbackMovies = [
         country: "AQSH",
         quality: "4K",
         rating: 8.5,
-        posterUrl: "https://image.tmdb.org/t/p/w500/vZloFAK7NmvMGKE7VkF5UHaz0I.jpg",
+        year: 2023,
+        part: "",
+        imageUrl: "https://image.tmdb.org/t/p/w500/vZloFAK7NmvMGKE7VkF5UHaz0I.jpg",
         description: "Jon Uik dunyo bo'ylab eng xavfli qotillarga qarshi kurashib, Yuqori Kengashni yengish uchun so'nggi jangiga kirishadi.",
         downloadUrl: "https://t.me/kino_portal_uz",
         playerUrl: "https://www.youtube.com/embed/qEVUtrk8_B4"
@@ -148,11 +153,15 @@ function renderMovies(movies) {
         const qualityText = movie.quality || "HD";
         const ratingText = movie.rating || "8.5";
         const fallbackPoster = "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=500";
+
+        // imageUrl mavjud va bo'sh bo'lmasa shundan foydalanamiz
         const poster = (movie.imageUrl && movie.imageUrl.trim() !== "")
             ? movie.imageUrl
             : (movie.posterUrl || fallbackPoster);
+
         const genre = movie.genre || "Kino";
         const year = movie.year || "2023";
+        const partText = (movie.part && movie.part.toString().trim() !== "") ? `${movie.part}-qism` : "";
 
         const hasPlayerUrl = movie.playerUrl && movie.playerUrl.trim() !== "";
         const downloadLink = (movie.downloadUrl && movie.downloadUrl.trim() !== "")
@@ -163,6 +172,7 @@ function renderMovies(movies) {
             <div class="movie-poster-wrap">
                 <div class="movie-badges">
                     <span class="badge badge-quality">${qualityText}</span>
+                    ${partText ? `<span class="badge" style="background-color: var(--telegram-blue); color: #fff;">${partText}</span>` : ''}
                     <span class="badge badge-rating"><i class="fa-solid fa-star"></i> ${ratingText}</span>
                 </div>
                 <img src="${poster}" alt="${movie.title}" loading="lazy" onerror="this.onerror=null; this.src='${fallbackPoster}';">
@@ -266,6 +276,7 @@ function openMovieModal(movie) {
     const downloadLink = (movie.downloadUrl && movie.downloadUrl.trim() !== "")
         ? movie.downloadUrl
         : `https://t.me/${BOT_USERNAME}?start=${movieCode}`;
+    const partText = (movie.part && movie.part.toString().trim() !== "") ? `${movie.part}-qism` : "";
 
     let playerHtml = "";
     if (movie.playerUrl && movie.playerUrl.trim() !== "") {
@@ -291,6 +302,7 @@ function openMovieModal(movie) {
             <h3>${movie.title || "Nomsiz kino"} <span style="color:var(--accent-red); font-size:14px;">(#${movieCode})</span></h3>
             <div class="modal-tags">
                 <span class="modal-tag"><i class="fa-solid fa-film"></i> ${movie.genre || "Kino"}</span>
+                ${partText ? `<span class="modal-tag"><i class="fa-solid fa-puzzle-piece"></i> ${partText}</span>` : ''}
                 <span class="modal-tag"><i class="fa-solid fa-language"></i> ${movie.language || "O'zbekcha"}</span>
                 <span class="modal-tag"><i class="fa-solid fa-globe"></i> ${movie.country || "Xalqaro"}</span>
                 <span class="modal-tag"><i class="fa-solid fa-star" style="color:var(--accent-gold)"></i> ${movie.rating || "8.5"}</span>
