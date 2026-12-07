@@ -154,10 +154,10 @@ function renderMovies(movies) {
         const ratingText = movie.rating || "8.5";
         const fallbackPoster = "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=500";
 
-        // imageUrl mavjud va bo'sh bo'lmasa shundan foydalanamiz
-        const poster = (movie.imageUrl && movie.imageUrl.trim() !== "")
-            ? movie.imageUrl
-            : (movie.posterUrl || fallbackPoster);
+        // 1. Avval backend image endpoint: /api/movies/${movie.code}/image
+        const primaryPoster = movie.code ? `https://kino-portal-backend.onrender.com/api/movies/${movie.code}/image` : (movie.imageUrl || fallbackPoster);
+        // 2. Ikkinchi navbatda movie.imageUrl
+        const secondaryPoster = (movie.imageUrl && movie.imageUrl.trim() !== "") ? movie.imageUrl : fallbackPoster;
 
         const genre = movie.genre || "Kino";
         const year = movie.year || "2023";
@@ -175,7 +175,7 @@ function renderMovies(movies) {
                     ${partText ? `<span class="badge" style="background-color: var(--telegram-blue); color: #fff;">${partText}</span>` : ''}
                     <span class="badge badge-rating"><i class="fa-solid fa-star"></i> ${ratingText}</span>
                 </div>
-                <img src="${poster}" alt="${movie.title}" loading="lazy" onerror="this.onerror=null; this.src='${fallbackPoster}';">
+                <img src="${primaryPoster}" alt="${movie.title}" loading="lazy" onerror="if(this.dataset.triedSecondary === 'true') { this.src='${fallbackPoster}'; } else { this.dataset.triedSecondary = 'true'; this.src='${secondaryPoster}'; }">
             </div>
             <div class="movie-info">
                 <div>
