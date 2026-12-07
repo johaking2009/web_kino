@@ -252,6 +252,15 @@ searchInput.addEventListener("input", (e) => {
 // ==========================================
 // 6. MODAL OYNA VA PLEYER / BOT LINK
 // ==========================================
+function parseTelegramPost(url) {
+    if (!url) return null;
+    const match = url.match(/(?:t\.me|telegram\.me)\/([a-zA-Z0-9_]+)\/(\d+)/i);
+    if (match) {
+        return `${match[1]}/${match[2]}`;
+    }
+    return null;
+}
+
 function openMovieModal(movie) {
     const movieCode = movie.code || "101";
     const downloadLink = (movie.downloadUrl && movie.downloadUrl.trim() !== "")
@@ -300,10 +309,16 @@ function openMovieModal(movie) {
         const container = document.getElementById("telegramWidgetContainer");
         if (container) {
             container.innerHTML = "";
+            let tgPostPath = `kino_portal_uz/${movieCode}`;
+            const parsed = parseTelegramPost(movie.downloadUrl);
+            if (parsed) {
+                tgPostPath = parsed;
+            }
+
             const script = document.createElement("script");
             script.async = true;
             script.src = "https://telegram.org/js/telegram-widget.js?22";
-            script.setAttribute("data-telegram-post", `kino_portal_uz/${movieCode}`);
+            script.setAttribute("data-telegram-post", tgPostPath);
             script.setAttribute("data-width", "100%");
             script.setAttribute("data-dark", "1");
             container.appendChild(script);
