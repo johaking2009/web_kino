@@ -29,49 +29,49 @@ function triggerAdsterraDirectLink() {
 // ==========================================
 const fallbackMovies = [
     {
-        code: "101",
-        title: "Avatar 2: Suv Yo'li",
-        genre: "Fantastika",
+        code: "1",
+        title: "Killer Bot",
+        genre: "Fantastika, Jangari, Komediya",
         language: "O'zbekcha",
         country: "AQSH",
-        quality: "4K",
-        rating: 8.7,
-        year: 2022,
-        part: "2",
-        imageUrl: "https://image.tmdb.org/t/p/w500/t6HIqrRAclMCA60NsSmeqe9RmNV.jpg",
-        description: "Jeyk Salli Na'vi xalqi bilan birgalikda Pandora okeanlari va yangi qabilalar bo'ylab hayajonli sarguzashtlarni boshdan kechiradi.",
-        downloadUrl: "https://t.me/kino_portal_uz",
-        playerUrl: "https://www.youtube.com/embed/d9MyW72ELq0"
-    },
-    {
-        code: "102",
-        title: "O'rgimchak Odam: Multiolam",
-        genre: "Fantastika",
-        language: "O'zbekcha",
-        country: "AQSH",
-        quality: "1080p",
-        rating: 8.9,
-        year: 2023,
+        quality: "HD",
+        rating: 8.8,
+        year: 2024,
         part: "1",
-        imageUrl: "https://image.tmdb.org/t/p/w500/8Vt6mWEReuy4Of61Lnj5Xj704m8.jpg",
-        description: "Mayls Morales multiolam bo'ylab o'rgimchak odamlar bilan to'qnash keladi va o'z taqdirini qayta yozishga majbur bo'ladi.",
+        imageUrl: "killer_bot.jpg",
+        description: "Killer Bot - eng so'nggi fantastik jangari komediya filmi.",
         downloadUrl: "https://t.me/kino_portal_uz",
-        playerUrl: "https://www.youtube.com/embed/cqGjhVJWtEg"
+        playerUrl: ""
     },
     {
-        code: "103",
-        title: "Jon Uik 4",
-        genre: "Jangari",
+        code: "2",
+        title: "Killer Bot 2",
+        genre: "Fantastika, Jangari",
         language: "O'zbekcha",
         country: "AQSH",
-        quality: "4K",
-        rating: 8.5,
-        year: 2023,
-        part: "",
-        imageUrl: "https://image.tmdb.org/t/p/w500/vZloFAK7NmvMGKE7VkF5UHaz0I.jpg",
-        description: "Jon Uik dunyo bo'ylab eng xavfli qotillarga qarshi kurashib, Yuqori Kengashni yengish uchun so'nggi jangiga kirishadi.",
+        quality: "HD",
+        rating: 8.6,
+        year: 2024,
+        part: "2",
+        imageUrl: "killer_bot.jpg",
+        description: "Killer Bot 2 - davomi, hayajonli sarguzashtlar.",
         downloadUrl: "https://t.me/kino_portal_uz",
-        playerUrl: "https://www.youtube.com/embed/qEVUtrk8_B4"
+        playerUrl: ""
+    },
+    {
+        code: "3",
+        title: "Killer Bot 3",
+        genre: "Fantastika, Jangari",
+        language: "O'zbekcha",
+        country: "AQSH",
+        quality: "HD",
+        rating: 8.7,
+        year: 2024,
+        part: "3",
+        imageUrl: "killer_bot.jpg",
+        description: "Killer Bot 3 - so'nggi hal qiluvchi qism.",
+        downloadUrl: "https://t.me/kino_portal_uz",
+        playerUrl: ""
     }
 ];
 
