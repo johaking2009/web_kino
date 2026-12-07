@@ -39,7 +39,7 @@ const fallbackMovies = [
         year: 2022,
         posterUrl: "https://image.tmdb.org/t/p/w500/t6HIqrRAclMCA60NsSmeqe9RmNV.jpg",
         description: "Jeyk Salli Na'vi xalqi bilan birgalikda Pandora okeanlari va yangi qabilalar bo'ylab hayajonli sarguzashtlarni boshdan kechiradi.",
-        downloadUrl: "https://t.me/bekmurodov_blog",
+        downloadUrl: "https://t.me/kino_portal_uz",
         playerUrl: "https://www.youtube.com/embed/d9MyW72ELq0"
     },
     {
@@ -50,10 +50,9 @@ const fallbackMovies = [
         country: "AQSH",
         quality: "1080p",
         rating: 8.9,
-        year: 2023,
         posterUrl: "https://image.tmdb.org/t/p/w500/8Vt6mWEReuy4Of61Lnj5Xj704m8.jpg",
         description: "Mayls Morales multiolam bo'ylab o'rgimchak odamlar bilan to'qnash keladi va o'z taqdirini qayta yozishga majbur bo'ladi.",
-        downloadUrl: "https://t.me/bekmurodov_blog",
+        downloadUrl: "https://t.me/kino_portal_uz",
         playerUrl: "https://www.youtube.com/embed/cqGjhVJWtEg"
     },
     {
@@ -64,10 +63,9 @@ const fallbackMovies = [
         country: "AQSH",
         quality: "4K",
         rating: 8.5,
-        year: 2023,
         posterUrl: "https://image.tmdb.org/t/p/w500/vZloFAK7NmvMGKE7VkF5UHaz0I.jpg",
         description: "Jon Uik dunyo bo'ylab eng xavfli qotillarga qarshi kurashib, Yuqori Kengashni yengish uchun so'nggi jangiga kirishadi.",
-        downloadUrl: "https://t.me/bekmurodov_blog",
+        downloadUrl: "https://t.me/kino_portal_uz",
         playerUrl: "https://www.youtube.com/embed/qEVUtrk8_B4"
     }
 ];
@@ -305,7 +303,7 @@ function openMovieModal(movie) {
             const script = document.createElement("script");
             script.async = true;
             script.src = "https://telegram.org/js/telegram-widget.js?22";
-            script.setAttribute("data-telegram-post", `bekmurodov_blog/${movieCode}`);
+            script.setAttribute("data-telegram-post", `kino_portal_uz/${movieCode}`);
             script.setAttribute("data-width", "100%");
             script.setAttribute("data-dark", "1");
             container.appendChild(script);
