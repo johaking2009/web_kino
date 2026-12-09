@@ -38,7 +38,7 @@ const fallbackMovies = [
         quality: "HD",
         rating: 8.8,
         year: 2024,
-        part: "1",
+        part: "1-qism",
         downloads: 1450,
         imageUrl: "killer_bot.jpg",
         description: "Killer Bot - eng so'nggi fantastik jangari komediya filmi (1-qism).",
@@ -54,7 +54,7 @@ const fallbackMovies = [
         quality: "HD",
         rating: 8.6,
         year: 2024,
-        part: "2",
+        part: "2-qism",
         downloads: 980,
         imageUrl: "killer_bot.jpg",
         description: "Killer Bot - 2-qism davomi, hayajonli sarguzashtlar.",
@@ -70,7 +70,7 @@ const fallbackMovies = [
         quality: "HD",
         rating: 8.7,
         year: 2024,
-        part: "3",
+        part: "3-qism",
         downloads: 1200,
         imageUrl: "killer_bot.jpg",
         description: "Killer Bot - 3-qism so'nggi hal qiluvchi qism.",
@@ -106,12 +106,20 @@ const toastNotification = document.getElementById("toastNotification");
 // ==========================================
 // 3. HELPERS: PART CLEANUP & FAVORITES & COPY
 // ==========================================
-function cleanPartText(partInput) {
-    if (!partInput) return "";
-    let str = partInput.toString().toUpperCase().trim();
-    str = str.replace(/QISM[\s-]*/g, "").replace(/-+/g, "").trim();
-    if (str === "") return "";
-    return `${str}-qism`;
+function cleanPartLabel(partInput, fallbackIdx = 1) {
+    if (!partInput || partInput.toString().trim() === "") {
+        return `${fallbackIdx}-qism`;
+    }
+    let raw = partInput.toString().replace(/qism/gi, "").trim();
+    const match = raw.match(/\d+/);
+    if (match) {
+        return `${match[0]}-qism`;
+    }
+    let cleanStr = raw.replace(/[-_\s]+/g, " ").trim();
+    if (!cleanStr) {
+        return `${fallbackIdx}-qism`;
+    }
+    return `${cleanStr}-qism`;
 }
 
 function getFavorites() {
@@ -277,7 +285,7 @@ function renderMovies(movieGroups) {
 
         const genre = activePart.genre || "Kino";
         const year = activePart.year || "2024";
-        const partDisplay = group.parts.length > 1 ? `${group.parts.length} qism` : cleanPartText(activePart.part);
+        const partDisplay = group.parts.length > 1 ? `${group.parts.length} qism` : cleanPartLabel(activePart.part, 1);
 
         const hasPlayerUrl = activePart.playerUrl && activePart.playerUrl.trim() !== "";
         const downloadLink = `https://t.me/${BOT_USERNAME}?start=${movieCode}`;
@@ -388,7 +396,6 @@ function filterAndRenderMovies() {
     // Search query with code priority
     if (searchQuery.trim() !== "") {
         const query = searchQuery.toLowerCase().trim();
-        // Check if query is exact code or number
         result = result.sort((a, b) => {
             const aMatch = a.code && a.code.toString().toLowerCase() === query ? 2 : 0;
             const bMatch = b.code && b.code.toString().toLowerCase() === query ? 2 : 0;
@@ -490,12 +497,17 @@ homeLogoBtn.addEventListener("click", (e) => {
 // ==========================================
 function openMovieModal(group, selectedPart) {
     let activePart = selectedPart || group.parts[0] || group;
+
     const updateModalContent = (part) => {
         const movieCode = part.code || "101";
-        const downloadLink = (part.downloadUrl && part.downloadUrl.trim() !== "")
-            ? part.downloadUrl
-            : `https://t.me/${BOT_USERNAME}?start=${movieCode}`;
-        const partText = cleanPartText(part.part);
+        // Har doim bot Deep Link havolasi: https://t.me/Kino_portali_bot?start=KOD
+        const downloadLink = `https://t.me/${BOT_USERNAME}?start=${movieCode}`;
+
+        // Faol qism matni va dinamik yuklab olish tugma nomi
+        const partLabel = cleanPartLabel(part.part, 1);
+        const downloadBtnText = (group.parts && group.parts.length > 1 && partLabel)
+            ? `${partLabel}ni Telegramda yuklab olish (@${BOT_USERNAME})`
+            : `Telegramda yuklab olish (@${BOT_USERNAME})`;
 
         const fallbackPoster = "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=500";
         const primaryPoster = part.code ? `https://kino-portal-backend.onrender.com/api/movies/${part.code}/image` : (part.imageUrl || fallbackPoster);
@@ -509,6 +521,7 @@ function openMovieModal(group, selectedPart) {
                 </div>
             `;
         } else {
+            // Modal ichida Telegram widget EMAS, faqat kinoning poster rasmi ko'rsatiladi!
             mediaHtml = `
                 <div style="width:100%; max-height:380px; overflow:hidden; border-radius:var(--radius-md); background:#141418; display:flex; justify-content:center; align-items:center; margin-bottom:16px;">
                     <img src="${primaryPoster}" alt="${group.title}" style="width:100%; height:auto; max-height:380px; object-fit:contain;" onerror="if(this.dataset.triedSecondary === 'true') { this.src='${fallbackPoster}'; } else { this.dataset.triedSecondary = 'true'; this.src='${secondaryPoster}'; }">
@@ -525,7 +538,7 @@ function openMovieModal(group, selectedPart) {
                     <div class="multipart-grid">
                         ${group.parts.map((p, idx) => `
                             <button class="multipart-btn ${p.code === part.code ? 'active' : ''}" data-code="${p.code}">
-                                ${p.part ? `${p.part}-qism` : `${idx + 1}-qism`}
+                                ${cleanPartLabel(p.part, idx + 1)}
                             </button>
                         `).join('')}
                     </div>
@@ -544,7 +557,8 @@ function openMovieModal(group, selectedPart) {
                 </div>
                 ${multipartHtml}
                 <div class="modal-tags">
-                    <span class="modal-tag"><i class="fa-solid fa-film"></i> ${partText || part.genre || "Kino"}</span>
+                    <span class="modal-tag"><i class="fa-solid fa-film"></i> ${part.genre || "Kino"}</span>
+                    ${partLabel ? `<span class="modal-tag" style="background-color: var(--telegram-blue); color: #fff;"><i class="fa-solid fa-puzzle-piece"></i> ${partLabel}</span>` : ''}
                     <span class="modal-tag"><i class="fa-solid fa-language"></i> ${part.language || "O'zbekcha"}</span>
                     <span class="modal-tag"><i class="fa-solid fa-globe"></i> ${part.country || "Xalqaro"}</span>
                     <span class="modal-tag"><i class="fa-solid fa-star" style="color:var(--accent-gold)"></i> ${part.rating || "8.5"}</span>
@@ -552,7 +566,7 @@ function openMovieModal(group, selectedPart) {
                 <p class="modal-desc">${part.description || group.description || "Tavsif mavjud emas."}</p>
                 <div class="modal-actions">
                     <a href="${downloadLink}" target="_blank" rel="noopener noreferrer" class="btn-watch-tg" id="tgBotBtn">
-                        <i class="fa-brands fa-telegram"></i> Telegramda yuklab olish (@${BOT_USERNAME})
+                        <i class="fa-brands fa-telegram"></i> ${downloadBtnText}
                     </a>
                 </div>
             </div>
