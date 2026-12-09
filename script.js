@@ -521,10 +521,10 @@ function openMovieModal(group, selectedPart) {
                 </div>
             `;
         } else {
-            // Modal ichida Telegram widget EMAS, faqat kinoning poster rasmi ko'rsatiladi!
+            // Modal ichida sabr bilan o'lchamini saqlab turuvchi .modal-poster-box
             mediaHtml = `
-                <div style="width:100%; max-height:380px; overflow:hidden; border-radius:var(--radius-md); background:#141418; display:flex; justify-content:center; align-items:center; margin-bottom:16px;">
-                    <img src="${primaryPoster}" alt="${group.title}" style="width:100%; height:auto; max-height:380px; object-fit:contain;" onerror="if(this.dataset.triedSecondary === 'true') { this.src='${fallbackPoster}'; } else { this.dataset.triedSecondary = 'true'; this.src='${secondaryPoster}'; }">
+                <div class="modal-poster-box">
+                    <img src="${primaryPoster}" alt="${group.title}" onerror="if(this.dataset.triedSecondary === 'true') { this.src='${fallbackPoster}'; } else { this.dataset.triedSecondary = 'true'; this.src='${secondaryPoster}'; }">
                 </div>
             `;
         }
