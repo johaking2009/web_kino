@@ -29,49 +29,49 @@ function triggerAdsterraDirectLink() {
 // ==========================================
 const fallbackMovies = [
     {
-        code: "1",
-        title: "Killer Bot",
-        genre: "Fantastika, Jangari, Komediya",
+        code: "101",
+        title: "Avatar 2: Suv Yo'li",
+        genre: "Fantastika",
         language: "O'zbekcha",
         country: "AQSH",
-        quality: "HD",
-        rating: 8.8,
-        year: 2024,
-        part: "1",
-        imageUrl: "killer_bot.jpg",
-        description: "Killer Bot - eng so'nggi fantastik jangari komediya filmi.",
-        downloadUrl: "https://t.me/kino_portal_uz",
-        playerUrl: ""
-    },
-    {
-        code: "2",
-        title: "Killer Bot 2",
-        genre: "Fantastika, Jangari",
-        language: "O'zbekcha",
-        country: "AQSH",
-        quality: "HD",
-        rating: 8.6,
-        year: 2024,
-        part: "2",
-        imageUrl: "killer_bot.jpg",
-        description: "Killer Bot 2 - davomi, hayajonli sarguzashtlar.",
-        downloadUrl: "https://t.me/kino_portal_uz",
-        playerUrl: ""
-    },
-    {
-        code: "3",
-        title: "Killer Bot 3",
-        genre: "Fantastika, Jangari",
-        language: "O'zbekcha",
-        country: "AQSH",
-        quality: "HD",
+        quality: "4K",
         rating: 8.7,
-        year: 2024,
-        part: "3",
-        imageUrl: "killer_bot.jpg",
-        description: "Killer Bot 3 - so'nggi hal qiluvchi qism.",
+        year: 2022,
+        part: "2",
+        imageUrl: "https://image.tmdb.org/t/p/w500/t6HIqrRAclMCA60NsSmeqe9RmNV.jpg",
+        description: "Jeyk Salli Na'vi xalqi bilan birgalikda Pandora okeanlari va yangi qabilalar bo'ylab hayajonli sarguzashtlarni boshdan kechiradi.",
         downloadUrl: "https://t.me/kino_portal_uz",
-        playerUrl: ""
+        playerUrl: "https://www.youtube.com/embed/d9MyW72ELq0"
+    },
+    {
+        code: "102",
+        title: "O'rgimchak Odam: Multiolam",
+        genre: "Fantastika",
+        language: "O'zbekcha",
+        country: "AQSH",
+        quality: "1080p",
+        rating: 8.9,
+        year: 2023,
+        part: "1",
+        imageUrl: "https://image.tmdb.org/t/p/w500/8Vt6mWEReuy4Of61Lnj5Xj704m8.jpg",
+        description: "Mayls Morales multiolam bo'ylab o'rgimchak odamlar bilan to'qnash keladi va o'z taqdirini qayta yozishga majbur bo'ladi.",
+        downloadUrl: "https://t.me/kino_portal_uz",
+        playerUrl: "https://www.youtube.com/embed/cqGjhVJWtEg"
+    },
+    {
+        code: "103",
+        title: "Jon Uik 4",
+        genre: "Jangari",
+        language: "O'zbekcha",
+        country: "AQSH",
+        quality: "4K",
+        rating: 8.5,
+        year: 2023,
+        part: "",
+        imageUrl: "https://image.tmdb.org/t/p/w500/vZloFAK7NmvMGKE7VkF5UHaz0I.jpg",
+        description: "Jon Uik dunyo bo'ylab eng xavfli qotillarga qarshi kurashib, Yuqori Kengashni yengish uchun so'nggi jangiga kirishadi.",
+        downloadUrl: "https://t.me/kino_portal_uz",
+        playerUrl: "https://www.youtube.com/embed/qEVUtrk8_B4"
     }
 ];
 
@@ -278,31 +278,32 @@ function openMovieModal(movie) {
         : `https://t.me/${BOT_USERNAME}?start=${movieCode}`;
     const partText = (movie.part && movie.part.toString().trim() !== "") ? `${movie.part}-qism` : "";
 
-    let playerHtml = "";
+    const fallbackPoster = "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=500";
+    const primaryPoster = movie.code ? `https://kino-portal-backend.onrender.com/api/movies/${movie.code}/image` : (movie.imageUrl || fallbackPoster);
+    const secondaryPoster = (movie.imageUrl && movie.imageUrl.trim() !== "") ? movie.imageUrl : fallbackPoster;
+
+    let mediaHtml = "";
     if (movie.playerUrl && movie.playerUrl.trim() !== "") {
-        playerHtml = `
+        mediaHtml = `
             <div class="modal-player-wrap" style="aspect-ratio:16/9; background:#000;">
                 <iframe src="${movie.playerUrl}" title="${movie.title}" style="width:100%; height:100%; border:none;" allowfullscreen></iframe>
             </div>
         `;
     } else {
-        playerHtml = `
-            <div class="modal-player-wrap" id="telegramWidgetContainer">
-                <div style="padding: 20px; text-align: center; color: #9ca3af;">
-                    <i class="fa-brands fa-telegram" style="font-size: 36px; color: #24A1DE; margin-bottom: 8px;"></i>
-                    <p>Telegram post yuklanmoqda...</p>
-                </div>
+        mediaHtml = `
+            <div style="width:100%; max-height:380px; overflow:hidden; border-radius:var(--radius-md); background:#141418; display:flex; justify-content:center; align-items:center; margin-bottom:16px;">
+                <img src="${primaryPoster}" alt="${movie.title}" style="width:100%; height:auto; max-height:380px; object-fit:contain;" onerror="if(this.dataset.triedSecondary === 'true') { this.src='${fallbackPoster}'; } else { this.dataset.triedSecondary = 'true'; this.src='${secondaryPoster}'; }">
             </div>
         `;
     }
 
     modalBody.innerHTML = `
-        ${playerHtml}
+        ${mediaHtml}
         <div class="modal-details">
             <h3>${movie.title || "Nomsiz kino"} <span style="color:var(--accent-red); font-size:14px;">(#${movieCode})</span></h3>
             <div class="modal-tags">
                 <span class="modal-tag"><i class="fa-solid fa-film"></i> ${movie.genre || "Kino"}</span>
-                ${partText ? `<span class="modal-tag"><i class="fa-solid fa-puzzle-piece"></i> ${partText}</span>` : ''}
+                ${partText ? `<span class="modal-tag" style="background-color: var(--telegram-blue); color: #fff;"><i class="fa-solid fa-puzzle-piece"></i> ${partText}</span>` : ''}
                 <span class="modal-tag"><i class="fa-solid fa-language"></i> ${movie.language || "O'zbekcha"}</span>
                 <span class="modal-tag"><i class="fa-solid fa-globe"></i> ${movie.country || "Xalqaro"}</span>
                 <span class="modal-tag"><i class="fa-solid fa-star" style="color:var(--accent-gold)"></i> ${movie.rating || "8.5"}</span>
@@ -315,27 +316,6 @@ function openMovieModal(movie) {
             </div>
         </div>
     `;
-
-    // Telegram Widget
-    if (!movie.playerUrl || movie.playerUrl.trim() === "") {
-        const container = document.getElementById("telegramWidgetContainer");
-        if (container) {
-            container.innerHTML = "";
-            let tgPostPath = `kino_portal_uz/${movieCode}`;
-            const parsed = parseTelegramPost(movie.downloadUrl);
-            if (parsed) {
-                tgPostPath = parsed;
-            }
-
-            const script = document.createElement("script");
-            script.async = true;
-            script.src = "https://telegram.org/js/telegram-widget.js?22";
-            script.setAttribute("data-telegram-post", tgPostPath);
-            script.setAttribute("data-width", "100%");
-            script.setAttribute("data-dark", "1");
-            container.appendChild(script);
-        }
-    }
 
     // Direct Link handler
     const tgBotBtn = document.getElementById("tgBotBtn");
