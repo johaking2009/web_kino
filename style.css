@@ -177,6 +177,14 @@ button {
     max-width: 100%;
 }
 
+.ad-container-native {
+    margin: 24px auto;
+    text-align: center;
+    max-width: 100%;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+}
+
 .ad-placeholder {
     background: transparent;
     border: none;
