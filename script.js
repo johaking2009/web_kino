@@ -1,6 +1,6 @@
 /* ==========================================
    KinoPortal - Main JavaScript
-   Backend API Integration, Search, Filter, Modal & Adsterra Direct Link
+   Backend API Integration, Search, Filter, Modal & Adsterra Direct Link + AOS Animations
    ========================================== */
 
 // Backend API URL
@@ -29,49 +29,49 @@ function triggerAdsterraDirectLink() {
 // ==========================================
 const fallbackMovies = [
     {
-        code: "101",
-        title: "Avatar 2: Suv Yo'li",
-        genre: "Fantastika",
+        code: "1",
+        title: "Killer Bot",
+        genre: "Fantastika, Jangari, Komediya",
         language: "O'zbekcha",
         country: "AQSH",
-        quality: "4K",
-        rating: 8.7,
-        year: 2022,
-        part: "2",
-        imageUrl: "https://image.tmdb.org/t/p/w500/t6HIqrRAclMCA60NsSmeqe9RmNV.jpg",
-        description: "Jeyk Salli Na'vi xalqi bilan birgalikda Pandora okeanlari va yangi qabilalar bo'ylab hayajonli sarguzashtlarni boshdan kechiradi.",
-        downloadUrl: "https://t.me/kino_portal_uz",
-        playerUrl: "https://www.youtube.com/embed/d9MyW72ELq0"
-    },
-    {
-        code: "102",
-        title: "O'rgimchak Odam: Multiolam",
-        genre: "Fantastika",
-        language: "O'zbekcha",
-        country: "AQSH",
-        quality: "1080p",
-        rating: 8.9,
-        year: 2023,
+        quality: "HD",
+        rating: 8.8,
+        year: 2024,
         part: "1",
-        imageUrl: "https://image.tmdb.org/t/p/w500/8Vt6mWEReuy4Of61Lnj5Xj704m8.jpg",
-        description: "Mayls Morales multiolam bo'ylab o'rgimchak odamlar bilan to'qnash keladi va o'z taqdirini qayta yozishga majbur bo'ladi.",
+        imageUrl: "killer_bot.jpg",
+        description: "Killer Bot - eng so'nggi fantastik jangari komediya filmi.",
         downloadUrl: "https://t.me/kino_portal_uz",
-        playerUrl: "https://www.youtube.com/embed/cqGjhVJWtEg"
+        playerUrl: ""
     },
     {
-        code: "103",
-        title: "Jon Uik 4",
-        genre: "Jangari",
+        code: "2",
+        title: "Killer Bot 2",
+        genre: "Fantastika, Jangari",
         language: "O'zbekcha",
         country: "AQSH",
-        quality: "4K",
-        rating: 8.5,
-        year: 2023,
-        part: "",
-        imageUrl: "https://image.tmdb.org/t/p/w500/vZloFAK7NmvMGKE7VkF5UHaz0I.jpg",
-        description: "Jon Uik dunyo bo'ylab eng xavfli qotillarga qarshi kurashib, Yuqori Kengashni yengish uchun so'nggi jangiga kirishadi.",
+        quality: "HD",
+        rating: 8.6,
+        year: 2024,
+        part: "2",
+        imageUrl: "killer_bot.jpg",
+        description: "Killer Bot 2 - davomi, hayajonli sarguzashtlar.",
         downloadUrl: "https://t.me/kino_portal_uz",
-        playerUrl: "https://www.youtube.com/embed/qEVUtrk8_B4"
+        playerUrl: ""
+    },
+    {
+        code: "3",
+        title: "Killer Bot 3",
+        genre: "Fantastika, Jangari",
+        language: "O'zbekcha",
+        country: "AQSH",
+        quality: "HD",
+        rating: 8.7,
+        year: 2024,
+        part: "3",
+        imageUrl: "killer_bot.jpg",
+        description: "Killer Bot 3 - so'nggi hal qiluvchi qism.",
+        downloadUrl: "https://t.me/kino_portal_uz",
+        playerUrl: ""
     }
 ];
 
@@ -144,9 +144,14 @@ function renderMovies(movies) {
         noResults.style.display = "none";
     }
 
-    movies.forEach(movie => {
+    movies.forEach((movie, index) => {
         const card = document.createElement("div");
         card.className = "movie-card";
+
+        // AOS Animation attributes
+        card.setAttribute("data-aos", "fade-up");
+        card.setAttribute("data-aos-duration", "600");
+        card.setAttribute("data-aos-delay", (index % 4) * 50);
 
         const movieCode = movie.code || "101";
         const codeBadge = movie.code ? `#${movie.code}` : "#000";
@@ -226,6 +231,11 @@ function renderMovies(movies) {
 
         movieGrid.appendChild(card);
     });
+
+    // Refresh AOS for dynamically rendered cards
+    if (typeof AOS !== 'undefined') {
+        AOS.refresh();
+    }
 }
 
 // ==========================================
@@ -262,15 +272,6 @@ searchInput.addEventListener("input", (e) => {
 // ==========================================
 // 6. MODAL OYNA VA PLEYER / BOT LINK
 // ==========================================
-function parseTelegramPost(url) {
-    if (!url) return null;
-    const match = url.match(/(?:t\.me|telegram\.me)\/([a-zA-Z0-9_]+)\/(\d+)/i);
-    if (match) {
-        return `${match[1]}/${match[2]}`;
-    }
-    return null;
-}
-
 function openMovieModal(movie) {
     const movieCode = movie.code || "101";
     const downloadLink = (movie.downloadUrl && movie.downloadUrl.trim() !== "")
@@ -357,7 +358,6 @@ function observeAdBanner() {
     const adPlaceholder = document.getElementById("adBannerTop");
     if (!adContainer || !adPlaceholder) return;
 
-    // Agar placeholder kodi o'zgartirilmagan bo'lsa derhol yashiramiz
     const isPlaceholderKey = adPlaceholder.innerHTML.includes("YOUR_BANNER_KEY_HERE");
     if (isPlaceholderKey) {
         adContainer.style.display = "none";
@@ -375,7 +375,6 @@ function observeAdBanner() {
 
     if (checkAndToggle()) return;
 
-    // Mutatsiya kuzatuvchisi (Adsterra skripti iframe qo'shishi bilan avtomatik ko'rsatadi)
     const observer = new MutationObserver((mutations, obs) => {
         if (checkAndToggle()) {
             obs.disconnect();
@@ -384,7 +383,6 @@ function observeAdBanner() {
 
     observer.observe(adPlaceholder, { childList: true, subtree: true });
 
-    // Fallback: 3 sekunddan so'ng ham iframe chiqmasa yashirin qoldirish
     setTimeout(() => {
         if (!checkAndToggle()) {
             adContainer.style.display = "none";
@@ -396,6 +394,16 @@ function observeAdBanner() {
 // 8. ISHGA TUSHIRISH VA POLLING (30 SONIYA)
 // ==========================================
 document.addEventListener("DOMContentLoaded", () => {
+    // AOS Initialize
+    if (typeof AOS !== 'undefined') {
+        AOS.init({
+            duration: 600,
+            easing: 'ease-out-cubic',
+            once: true,
+            offset: 40
+        });
+    }
+
     // Dastlabki yuklash
     fetchMoviesFromApi();
 

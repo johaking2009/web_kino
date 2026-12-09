@@ -11,6 +11,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- FontAwesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS (Animate On Scroll) CSS CDN -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <!-- Stylesheet -->
     <link rel="stylesheet" href="style.css">
     <!-- Telegram Widget JS -->
@@ -24,7 +26,7 @@
     <div id="adsterra-social-bar"></div>
 
     <!-- Top Header / Navbar -->
-    <header class="navbar">
+    <header class="navbar" data-aos="fade-down" data-aos-duration="600">
         <div class="container navbar-container">
             <a href="#" class="logo">
                 <i class="fa-solid fa-film"></i> Kino<span>Portal</span>
@@ -42,7 +44,7 @@
     </header>
 
     <!-- ADSTERRA_BANNER (300x250) -->
-    <div class="container ad-container-top">
+    <div class="container ad-container-top" data-aos="fade-in" data-aos-duration="600">
         <div class="ad-placeholder" id="adBannerTop">
             <!-- Adsterra 300x250 Banner Code -->
             <script type="text/javascript">
@@ -61,7 +63,7 @@
     <!-- Main Content -->
     <main class="container main-content">
         <!-- Genre Filters -->
-        <section class="genres-section">
+        <section class="genres-section" data-aos="fade-up" data-aos-duration="600" data-aos-delay="100">
             <div class="genres-scroll" id="genreFilters">
                 <button class="genre-btn active" data-genre="Barchasi">Barchasi</button>
                 <button class="genre-btn" data-genre="Jangari">Jangari</button>
@@ -74,7 +76,7 @@
 
         <!-- Movies Section -->
         <section class="movies-section">
-            <div class="section-title">
+            <div class="section-title" data-aos="fade-right" data-aos-duration="600">
                 <h2><i class="fa-solid fa-fire text-accent"></i> Ommabop Kinolar va Seriallar</h2>
                 <span id="movieCount" class="movie-count">0 ta kino</span>
             </div>
@@ -90,7 +92,7 @@
         </section>
 
         <!-- Telegram Recent Posts Section -->
-        <section class="telegram-feed-section">
+        <section class="telegram-feed-section" data-aos="fade-up" data-aos-duration="600">
             <div class="section-title">
                 <h2><i class="fa-brands fa-telegram text-tg"></i> Telegram Kanalimizdagi So'nggi Postlar</h2>
                 <a href="https://t.me/kino_portal_uz" target="_blank" rel="noopener noreferrer" class="view-all-tg">Kanalga o'tish <i class="fa-solid fa-arrow-right"></i></a>
@@ -99,11 +101,11 @@
 
             <div class="telegram-widgets-grid">
                 <!-- Telegram Post Widget 1 -->
-                <div class="tg-widget-card">
+                <div class="tg-widget-card" data-aos="zoom-in" data-aos-duration="500">
                     <script async src="https://telegram.org/js/telegram-widget.js?22" data-telegram-post="kino_portal_uz/1" data-width="100%" data-dark="1"></script>
                 </div>
                 <!-- Telegram Post Widget 2 -->
-                <div class="tg-widget-card">
+                <div class="tg-widget-card" data-aos="zoom-in" data-aos-duration="500" data-aos-delay="100">
                     <script async src="https://telegram.org/js/telegram-widget.js?22" data-telegram-post="kino_portal_uz/2" data-width="100%" data-dark="1"></script>
                 </div>
             </div>
@@ -121,7 +123,7 @@
     </div>
 
     <!-- Footer -->
-    <footer class="footer">
+    <footer class="footer" data-aos="fade-up" data-aos-duration="600">
         <div class="container footer-content">
             <div class="footer-brand">
                 <i class="fa-solid fa-film"></i> <span>KinoPortal</span> &copy; 2026. Barcha huquqlar himoyalangan.
@@ -134,6 +136,8 @@
         </div>
     </footer>
 
+    <!-- AOS JS CDN -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <!-- JavaScript -->
     <script src="script.js"></script>
     <!-- ADSTERRA SOCIAL BAR SCRIPT -->
