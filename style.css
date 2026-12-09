@@ -170,7 +170,7 @@ button {
 .ad-container-top {
     margin: 12px auto;
     text-align: center;
-    display: none; /* Boshlanishiga yashirin, ad yuklanganda js ochadi */
+    display: none;
     justify-content: center;
     align-items: center;
     overflow: hidden;
@@ -278,7 +278,7 @@ button {
     border: 1px solid var(--border-color);
 }
 
-/* Mobile-First Grid: 2 columns on mobile */
+/* Movie Grid Base */
 .movie-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -675,18 +675,79 @@ button {
 }
 
 /* ==========================================
-   Responsive Breakpoints
+   Responsive Breakpoints & Media Queries
    ========================================== */
-@media (min-width: 640px) {
+
+/* Extra small devices (Phones up to 576px) */
+@media (max-width: 576px) {
+    .container {
+        padding: 0 12px;
+    }
+    .navbar-container {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    .logo {
+        font-size: 16px;
+    }
+    .search-box {
+        order: 3;
+        flex: 1 1 100%;
+        max-width: 100%;
+        margin-top: 4px;
+    }
+    .search-box input {
+        padding: 8px 14px 8px 36px;
+        font-size: 12px;
+    }
+    .telegram-header-btn {
+        font-size: 11px;
+        padding: 6px 10px;
+    }
+    .movie-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+    .movie-info {
+        padding: 8px;
+    }
+    .movie-title {
+        font-size: 12px;
+    }
+    .card-btn {
+        font-size: 10.5px;
+        padding: 6px 8px;
+    }
+    .modal {
+        padding: 8px;
+    }
+    .modal-content {
+        max-height: 96vh;
+        border-radius: var(--radius-md);
+    }
+    .modal-body {
+        padding: 14px;
+    }
+    .modal-details h3 {
+        font-size: 16px;
+    }
+    .modal-desc {
+        font-size: 12px;
+    }
+}
+
+/* Tablets (577px to 1023px) */
+@media (min-width: 577px) and (max-width: 1023px) {
     .movie-grid {
         grid-template-columns: repeat(3, 1fr);
-        gap: 16px;
+        gap: 14px;
     }
     .telegram-widgets-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 }
 
+/* Laptops & Desktops (1024px and above) */
 @media (min-width: 1024px) {
     .movie-grid {
         grid-template-columns: repeat(4, 1fr);
@@ -697,8 +758,10 @@ button {
     }
 }
 
+/* Large monitors (1280px and above) */
 @media (min-width: 1280px) {
     .movie-grid {
         grid-template-columns: repeat(5, 1fr);
+        gap: 20px;
     }
 }
