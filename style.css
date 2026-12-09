@@ -622,6 +622,187 @@ button {
     box-shadow: 0 4px 14px rgba(36, 161, 222, 0.4);
 }
 
+/* Navbar Right Actions */
+.navbar-right-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.favorites-nav-btn {
+    background-color: var(--card-bg);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    padding: 8px 14px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    transition: var(--transition);
+}
+
+.favorites-nav-btn:hover, .favorites-nav-btn.active {
+    background-color: var(--accent-red);
+    border-color: var(--accent-red);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(229, 9, 20, 0.3);
+}
+
+/* Controls Section (Quick Filters & Sorting) */
+.controls-section {
+    margin-bottom: 20px;
+}
+
+.controls-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.quick-filters {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.quick-filters::-webkit-scrollbar {
+    display: none;
+}
+
+.quick-btn {
+    background-color: var(--card-bg);
+    color: var(--text-muted);
+    border: 1px solid var(--border-color);
+    padding: 6px 12px;
+    border-radius: 18px;
+    font-size: 11.5px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: var(--transition);
+}
+
+.quick-btn:hover, .quick-btn.active {
+    background-color: var(--accent-gold);
+    color: #000;
+    border-color: var(--accent-gold);
+    font-weight: 600;
+}
+
+.sort-box {
+    min-width: 170px;
+}
+
+.sort-select {
+    width: 100%;
+    background-color: var(--card-bg);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    padding: 7px 12px;
+    border-radius: 18px;
+    font-size: 12px;
+    font-family: inherit;
+    cursor: pointer;
+    outline: none;
+    transition: var(--transition);
+}
+
+.sort-select:focus {
+    border-color: var(--telegram-blue);
+}
+
+/* Multi-part Switcher in Modal */
+.multipart-section {
+    margin-bottom: 14px;
+}
+
+.multipart-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    display: block;
+}
+
+.multipart-grid {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.multipart-btn {
+    background-color: var(--card-bg);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.multipart-btn:hover, .multipart-btn.active {
+    background-color: var(--telegram-blue);
+    border-color: var(--telegram-blue);
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(36, 161, 222, 0.3);
+}
+
+/* Copy Code Button in Modal */
+.code-copy-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.copy-code-btn {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+    font-size: 11.5px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: var(--transition);
+}
+
+.copy-code-btn:hover {
+    background-color: var(--telegram-blue);
+    border-color: var(--telegram-blue);
+    color: #fff;
+}
+
+/* Toast Notification */
+.toast-notification {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background-color: #10b981;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    z-index: 3000;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    opacity: 0;
+}
+
+.toast-notification.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+}
+
 /* ==========================================
    Footer
    ========================================== */

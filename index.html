@@ -28,18 +28,23 @@
     <!-- Top Header / Navbar -->
     <header class="navbar" data-aos="fade-down" data-aos-duration="600">
         <div class="container navbar-container">
-            <a href="#" class="logo">
+            <a href="#" class="logo" id="homeLogoBtn">
                 <i class="fa-solid fa-film"></i> Kino<span>Portal</span>
             </a>
 
             <div class="search-box">
                 <i class="fa-solid fa-magnifying-glass search-icon"></i>
-                <input type="text" id="searchInput" placeholder="Kino nomi yoki janrni qidirish..." autocomplete="off">
+                <input type="text" id="searchInput" placeholder="Kino nomi yoki kodi (masalan: 7, 101)..." autocomplete="off">
             </div>
 
-            <a href="https://t.me/kino_portal_uz" target="_blank" rel="noopener noreferrer" class="telegram-header-btn">
-                <i class="fa-brands fa-telegram"></i> <span>Telegram Kanal</span>
-            </a>
+            <div class="navbar-right-actions">
+                <button class="favorites-nav-btn" id="favoritesToggleBtn" title="Saqlangan kinolar">
+                    <i class="fa-solid fa-bookmark"></i> <span class="fav-text">Saqlanganlar</span> (<span id="favCount">0</span>)
+                </button>
+                <a href="https://t.me/kino_portal_uz" target="_blank" rel="noopener noreferrer" class="telegram-header-btn">
+                    <i class="fa-brands fa-telegram"></i> <span>Telegram Kanal</span>
+                </a>
+            </div>
         </div>
     </header>
 
@@ -74,10 +79,29 @@
             </div>
         </section>
 
+        <!-- Controls Section: Quick Filters & Sorting -->
+        <section class="controls-section" data-aos="fade-up" data-aos-duration="600" data-aos-delay="150">
+            <div class="controls-row">
+                <div class="quick-filters" id="quickFilters">
+                    <button class="quick-btn active" data-filter="all">Barchasi</button>
+                    <button class="quick-btn" data-filter="uzbek">O'zbekcha</button>
+                    <button class="quick-btn" data-filter="russian">Ruscha</button>
+                    <button class="quick-btn" data-filter="hd">HD / 4K</button>
+                </div>
+                <div class="sort-box">
+                    <select id="sortSelect" class="sort-select">
+                        <option value="latest">🔥 Eng yangilari</option>
+                        <option value="downloads">📥 Ko'p yuklanganlari</option>
+                        <option value="rating">⭐ Reyting bo'yicha</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
         <!-- Movies Section -->
         <section class="movies-section">
             <div class="section-title" data-aos="fade-right" data-aos-duration="600">
-                <h2><i class="fa-solid fa-fire text-accent"></i> Ommabop Kinolar va Seriallar</h2>
+                <h2 id="sectionHeading"><i class="fa-solid fa-fire text-accent"></i> Ommabop Kinolar va Seriallar</h2>
                 <span id="movieCount" class="movie-count">0 ta kino</span>
             </div>
 
@@ -121,6 +145,9 @@
             </div>
         </div>
     </div>
+
+    <!-- Toast Notification for Copy -->
+    <div id="toastNotification" class="toast-notification">Kino kodi nusxalandi!</div>
 
     <!-- Footer -->
     <footer class="footer" data-aos="fade-up" data-aos-duration="600">

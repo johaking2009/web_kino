@@ -1,6 +1,7 @@
 /* ==========================================
    KinoPortal - Main JavaScript
-   Backend API Integration, Search, Filter, Modal & Adsterra Direct Link + AOS Animations
+   Advanced Multi-Part Grouping, Search, Sorting, Quick Filters,
+   LocalStorage Favorites, Copy Code, Polling, & Adsterra Integration
    ========================================== */
 
 // Backend API URL
@@ -38,14 +39,15 @@ const fallbackMovies = [
         rating: 8.8,
         year: 2024,
         part: "1",
+        downloads: 1450,
         imageUrl: "killer_bot.jpg",
-        description: "Killer Bot - eng so'nggi fantastik jangari komediya filmi.",
+        description: "Killer Bot - eng so'nggi fantastik jangari komediya filmi (1-qism).",
         downloadUrl: "https://t.me/kino_portal_uz",
         playerUrl: ""
     },
     {
         code: "2",
-        title: "Killer Bot 2",
+        title: "Killer Bot",
         genre: "Fantastika, Jangari",
         language: "O'zbekcha",
         country: "AQSH",
@@ -53,14 +55,15 @@ const fallbackMovies = [
         rating: 8.6,
         year: 2024,
         part: "2",
+        downloads: 980,
         imageUrl: "killer_bot.jpg",
-        description: "Killer Bot 2 - davomi, hayajonli sarguzashtlar.",
+        description: "Killer Bot - 2-qism davomi, hayajonli sarguzashtlar.",
         downloadUrl: "https://t.me/kino_portal_uz",
         playerUrl: ""
     },
     {
         code: "3",
-        title: "Killer Bot 3",
+        title: "Killer Bot",
         genre: "Fantastika, Jangari",
         language: "O'zbekcha",
         country: "AQSH",
@@ -68,8 +71,9 @@ const fallbackMovies = [
         rating: 8.7,
         year: 2024,
         part: "3",
+        downloads: 1200,
         imageUrl: "killer_bot.jpg",
-        description: "Killer Bot 3 - so'nggi hal qiluvchi qism.",
+        description: "Killer Bot - 3-qism so'nggi hal qiluvchi qism.",
         downloadUrl: "https://t.me/kino_portal_uz",
         playerUrl: ""
     }
@@ -78,20 +82,127 @@ const fallbackMovies = [
 // State
 let loadedMovies = [];
 let currentGenre = "Barchasi";
+let currentQuickFilter = "all";
+let currentSort = "latest";
 let searchQuery = "";
+let showFavoritesOnly = false;
 
 // DOM Elements
 const movieGrid = document.getElementById("movieGrid");
 const searchInput = document.getElementById("searchInput");
 const genreFilters = document.getElementById("genreFilters");
+const quickFilters = document.getElementById("quickFilters");
+const sortSelect = document.getElementById("sortSelect");
 const movieCount = document.getElementById("movieCount");
 const noResults = document.getElementById("noResults");
 const movieModal = document.getElementById("movieModal");
 const modalBody = document.getElementById("modalBody");
 const modalClose = document.getElementById("modalClose");
+const favoritesToggleBtn = document.getElementById("favoritesToggleBtn");
+const homeLogoBtn = document.getElementById("homeLogoBtn");
+const sectionHeading = document.getElementById("sectionHeading");
+const toastNotification = document.getElementById("toastNotification");
 
 // ==========================================
-// 3. BACKEND API'DAN KINOLARNI YUKLASH (FETCH)
+// 3. HELPERS: PART CLEANUP & FAVORITES & COPY
+// ==========================================
+function cleanPartText(partInput) {
+    if (!partInput) return "";
+    let str = partInput.toString().toUpperCase().trim();
+    str = str.replace(/QISM[\s-]*/g, "").replace(/-+/g, "").trim();
+    if (str === "") return "";
+    return `${str}-qism`;
+}
+
+function getFavorites() {
+    try {
+        return JSON.parse(localStorage.getItem("kino_favorites")) || [];
+    } catch (e) {
+        return [];
+    }
+}
+
+function isFavorite(movieCode) {
+    return getFavorites().includes(movieCode);
+}
+
+function toggleFavorite(movieCode) {
+    let favs = getFavorites();
+    if (favs.includes(movieCode)) {
+        favs = favs.filter(c => c !== movieCode);
+        showToast("Saqlanganlardan olib tashlandi");
+    } else {
+        favs.push(movieCode);
+        showToast("Saqlanganlarga qo'shildi! ⭐");
+    }
+    localStorage.setItem("kino_favorites", JSON.stringify(favs));
+    updateFavCount();
+    filterAndRenderMovies();
+}
+
+function updateFavCount() {
+    const favs = getFavorites();
+    const favCountEl = document.getElementById("favCount");
+    if (favCountEl) favCountEl.textContent = favs.length;
+}
+
+function copyToClipboard(text, message) {
+    navigator.clipboard.writeText(text).then(() => {
+        showToast(message || "Nusxalandi!");
+    }).catch(err => {
+        console.error("Nusxalashda xatolik:", err);
+    });
+}
+
+function showToast(msg) {
+    if (!toastNotification) return;
+    toastNotification.textContent = msg;
+    toastNotification.classList.add("show");
+    setTimeout(() => {
+        toastNotification.classList.remove("show");
+    }, 2500);
+}
+
+// ==========================================
+// 4. MULTI-PART GROUPING
+// ==========================================
+function normalizeTitle(title) {
+    if (!title) return "";
+    return title.toLowerCase()
+        .replace(/[\(\[\{].*?[\)\]\}]/g, "")
+        .replace(/\b(\d+)\s*[-]?\s*qism\b/gi, "")
+        .replace(/\bpart\s*(\d+)\b/gi, "")
+        .replace(/\bsezon\s*(\d+)\b/gi, "")
+        .trim() || title.toLowerCase().trim();
+}
+
+function groupMovies(movies) {
+    const groups = {};
+    movies.forEach(movie => {
+        const key = normalizeTitle(movie.title);
+        if (!groups[key]) {
+            groups[key] = {
+                ...movie,
+                parts: []
+            };
+        }
+        groups[key].parts.push(movie);
+    });
+
+    // Sort parts by part number
+    Object.values(groups).forEach(group => {
+        group.parts.sort((a, b) => {
+            const pa = parseInt(a.part) || 0;
+            const pb = parseInt(b.part) || 0;
+            return pa - pb;
+        });
+    });
+
+    return Object.values(groups);
+}
+
+// ==========================================
+// 5. BACKEND API'DAN KINOLARNI YUKLASH (FETCH)
 // ==========================================
 async function fetchMoviesFromApi(query = "", isSilent = false) {
     try {
@@ -131,61 +242,63 @@ async function fetchMoviesFromApi(query = "", isSilent = false) {
 }
 
 // ==========================================
-// 4. KINOLARNI EKRANGA CHIQARISH (RENDER)
+// 6. KINOLARNI EKRANGA CHIQARISH (RENDER)
 // ==========================================
-function renderMovies(movies) {
+function renderMovies(movieGroups) {
     movieGrid.innerHTML = "";
-    movieCount.textContent = `${movies.length} ta kino`;
+    movieCount.textContent = `${movieGroups.length} ta guruh / kino`;
 
-    if (movies.length === 0) {
+    if (movieGroups.length === 0) {
         noResults.style.display = "block";
         return;
     } else {
         noResults.style.display = "none";
     }
 
-    movies.forEach((movie, index) => {
+    movieGroups.forEach((group, index) => {
         const card = document.createElement("div");
         card.className = "movie-card";
 
-        // AOS Animation attributes
+        // AOS Animation
         card.setAttribute("data-aos", "fade-up");
         card.setAttribute("data-aos-duration", "600");
         card.setAttribute("data-aos-delay", (index % 4) * 50);
 
-        const movieCode = movie.code || "101";
-        const codeBadge = movie.code ? `#${movie.code}` : "#000";
-        const qualityText = movie.quality || "HD";
-        const ratingText = movie.rating || "8.5";
+        // Represent main card using the first part or default part
+        const activePart = group.parts[0] || group;
+        const movieCode = activePart.code || "101";
+        const codeBadge = activePart.code ? `#${activePart.code}` : "#000";
+        const qualityText = activePart.quality || "HD";
+        const ratingText = activePart.rating || "8.5";
         const fallbackPoster = "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=500";
 
-        // 1. Avval backend image endpoint: /api/movies/${movie.code}/image
-        const primaryPoster = movie.code ? `https://kino-portal-backend.onrender.com/api/movies/${movie.code}/image` : (movie.imageUrl || fallbackPoster);
-        // 2. Ikkinchi navbatda movie.imageUrl
-        const secondaryPoster = (movie.imageUrl && movie.imageUrl.trim() !== "") ? movie.imageUrl : fallbackPoster;
+        const primaryPoster = activePart.code ? `https://kino-portal-backend.onrender.com/api/movies/${activePart.code}/image` : (activePart.imageUrl || fallbackPoster);
+        const secondaryPoster = (activePart.imageUrl && activePart.imageUrl.trim() !== "") ? activePart.imageUrl : fallbackPoster;
 
-        const genre = movie.genre || "Kino";
-        const year = movie.year || "2023";
-        const partText = (movie.part && movie.part.toString().trim() !== "") ? `${movie.part}-qism` : "";
+        const genre = activePart.genre || "Kino";
+        const year = activePart.year || "2024";
+        const partDisplay = group.parts.length > 1 ? `${group.parts.length} qism` : cleanPartText(activePart.part);
 
-        const hasPlayerUrl = movie.playerUrl && movie.playerUrl.trim() !== "";
-        const downloadLink = (movie.downloadUrl && movie.downloadUrl.trim() !== "")
-            ? movie.downloadUrl
-            : `https://t.me/${BOT_USERNAME}?start=${movieCode}`;
+        const hasPlayerUrl = activePart.playerUrl && activePart.playerUrl.trim() !== "";
+        const downloadLink = `https://t.me/${BOT_USERNAME}?start=${movieCode}`;
+        const isFav = isFavorite(movieCode);
 
         card.innerHTML = `
             <div class="movie-poster-wrap">
                 <div class="movie-badges">
                     <span class="badge badge-quality">${qualityText}</span>
-                    ${partText ? `<span class="badge" style="background-color: var(--telegram-blue); color: #fff;">${partText}</span>` : ''}
+                    ${partDisplay ? `<span class="badge" style="background-color: var(--telegram-blue); color: #fff;">${partDisplay}</span>` : ''}
                     <span class="badge badge-rating"><i class="fa-solid fa-star"></i> ${ratingText}</span>
                 </div>
-                <img src="${primaryPoster}" alt="${movie.title}" loading="lazy" onerror="if(this.dataset.triedSecondary === 'true') { this.src='${fallbackPoster}'; } else { this.dataset.triedSecondary = 'true'; this.src='${secondaryPoster}'; }">
+                <button class="card-fav-btn ${isFav ? 'active' : ''}" title="Saqlash">
+                    <i class="fa-solid fa-bookmark"></i>
+                </button>
+                <img src="${primaryPoster}" alt="${group.title}" loading="lazy" onerror="if(this.dataset.triedSecondary === 'true') { this.src='${fallbackPoster}'; } else { this.dataset.triedSecondary = 'true'; this.src='${secondaryPoster}'; }">
             </div>
             <div class="movie-info">
                 <div>
                     <span style="font-size: 10px; color: var(--accent-red); font-weight: 700;">${codeBadge}</span>
-                    <h3 class="movie-title">${movie.title || "Nomsiz kino"}</h3>
+                    <h3 class="movie-title">${group.title || "Nomsiz kino"}</h3>
                     <div class="movie-meta">
                         <span>${year}</span>
                         <span class="movie-genre">${genre}</span>
@@ -204,17 +317,26 @@ function renderMovies(movies) {
             </div>
         `;
 
-        // Online ko'rish tugmasi hodisasi
+        // Favorite button click
+        const favBtn = card.querySelector(".card-fav-btn");
+        if (favBtn) {
+            favBtn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                toggleFavorite(movieCode);
+            });
+        }
+
+        // Watch button click
         const watchBtn = card.querySelector(".card-btn-watch");
         if (watchBtn) {
             watchBtn.addEventListener("click", (e) => {
                 e.stopPropagation();
                 triggerAdsterraDirectLink();
-                openMovieModal(movie);
+                openMovieModal(group, activePart);
             });
         }
 
-        // Telegramda yuklab olish tugmasi hodisasi
+        // Download button click
         const downloadBtn = card.querySelector(".card-btn-download");
         if (downloadBtn) {
             downloadBtn.addEventListener("click", (e) => {
@@ -223,41 +345,111 @@ function renderMovies(movies) {
             });
         }
 
-        // Kartochkaning o'zini bosganda modal ochish
+        // Card click
         card.addEventListener("click", () => {
             triggerAdsterraDirectLink();
-            openMovieModal(movie);
+            openMovieModal(group, activePart);
         });
 
         movieGrid.appendChild(card);
     });
 
-    // Refresh AOS for dynamically rendered cards
     if (typeof AOS !== 'undefined') {
         AOS.refresh();
     }
 }
 
 // ==========================================
-// 5. FILTR VA QIDIRUV MANTIQI
+// 7. SEARCH, SORT & QUICK FILTERS
 // ==========================================
 function filterAndRenderMovies() {
     let result = loadedMovies;
 
+    // Favorites filter mode
+    if (showFavoritesOnly) {
+        const favs = getFavorites();
+        result = result.filter(m => favs.includes(m.code));
+    }
+
+    // Genre filter
     if (currentGenre !== "Barchasi") {
         result = result.filter(m => m.genre && m.genre.toLowerCase().includes(currentGenre.toLowerCase()));
     }
 
-    renderMovies(result);
+    // Quick filter (Language / Quality)
+    if (currentQuickFilter === "uzbek") {
+        result = result.filter(m => m.language && m.language.toLowerCase().includes("o'zbek"));
+    } else if (currentQuickFilter === "russian") {
+        result = result.filter(m => m.language && m.language.toLowerCase().includes("rus"));
+    } else if (currentQuickFilter === "hd") {
+        result = result.filter(m => m.quality && (m.quality.toUpperCase().includes("HD") || m.quality.toUpperCase().includes("4K")));
+    }
+
+    // Search query with code priority
+    if (searchQuery.trim() !== "") {
+        const query = searchQuery.toLowerCase().trim();
+        // Check if query is exact code or number
+        result = result.sort((a, b) => {
+            const aMatch = a.code && a.code.toString().toLowerCase() === query ? 2 : 0;
+            const bMatch = b.code && b.code.toString().toLowerCase() === query ? 2 : 0;
+            return bMatch - aMatch;
+        });
+
+        result = result.filter(m =>
+            (m.title && m.title.toLowerCase().includes(query)) ||
+            (m.code && m.code.toString().toLowerCase().includes(query)) ||
+            (m.genre && m.genre.toLowerCase().includes(query))
+        );
+    }
+
+    // Sorting
+    result.sort((a, b) => {
+        if (currentSort === "latest") {
+            const ya = a.year || 2024;
+            const yb = b.year || 2024;
+            if (yb !== ya) return yb - ya;
+            return (b.code || "").localeCompare(a.code || "");
+        } else if (currentSort === "downloads") {
+            const da = a.downloads || 0;
+            const db = b.downloads || 0;
+            return db - da;
+        } else if (currentSort === "rating") {
+            const ra = a.rating || 0;
+            const rb = b.rating || 0;
+            return rb - ra;
+        }
+        return 0;
+    });
+
+    const groups = groupMovies(result);
+    renderMovies(groups);
 }
 
+// Event Listeners for Filters & Search
 genreFilters.addEventListener("click", (e) => {
     if (e.target.classList.contains("genre-btn")) {
         document.querySelectorAll(".genre-btn").forEach(btn => btn.classList.remove("active"));
         e.target.classList.add("active");
         currentGenre = e.target.getAttribute("data-genre");
+        showFavoritesOnly = false;
+        if (favoritesToggleBtn) favoritesToggleBtn.classList.remove("active");
+        if (sectionHeading) sectionHeading.innerHTML = `<i class="fa-solid fa-fire text-accent"></i> ${currentGenre === "Barchasi" ? "Ommabop Kinolar va Seriallar" : currentGenre + " Kinolar"}`;
         filterAndRenderMovies();
     }
+});
+
+quickFilters.addEventListener("click", (e) => {
+    if (e.target.classList.contains("quick-btn")) {
+        document.querySelectorAll(".quick-btn").forEach(btn => btn.classList.remove("active"));
+        e.target.classList.add("active");
+        currentQuickFilter = e.target.getAttribute("data-filter");
+        filterAndRenderMovies();
+    }
+});
+
+sortSelect.addEventListener("change", (e) => {
+    currentSort = e.target.value;
+    filterAndRenderMovies();
 });
 
 let searchTimeout;
@@ -266,65 +458,137 @@ searchInput.addEventListener("input", (e) => {
     clearTimeout(searchTimeout);
     searchTimeout = setTimeout(() => {
         fetchMoviesFromApi(searchQuery);
-    }, 400);
+    }, 300);
+});
+
+favoritesToggleBtn.addEventListener("click", () => {
+    showFavoritesOnly = !showFavoritesOnly;
+    favoritesToggleBtn.classList.toggle("active", showFavoritesOnly);
+    if (sectionHeading) {
+        sectionHeading.innerHTML = showFavoritesOnly
+            ? `<i class="fa-solid fa-bookmark text-accent"></i> Saqlangan Kinolar`
+            : `<i class="fa-solid fa-fire text-accent"></i> Ommabop Kinolar va Seriallar`;
+    }
+    filterAndRenderMovies();
+});
+
+homeLogoBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    showFavoritesOnly = false;
+    searchQuery = "";
+    searchInput.value = "";
+    currentGenre = "Barchasi";
+    document.querySelectorAll(".genre-btn").forEach(btn => btn.classList.remove("active"));
+    document.querySelector('.genre-btn[data-genre="Barchasi"]').classList.add("active");
+    if (sectionHeading) sectionHeading.innerHTML = `<i class="fa-solid fa-fire text-accent"></i> Ommabop Kinolar va Seriallar`;
+    if (favoritesToggleBtn) favoritesToggleBtn.classList.remove("active");
+    fetchMoviesFromApi();
 });
 
 // ==========================================
-// 6. MODAL OYNA VA PLEYER / BOT LINK
+// 8. MODAL OYNA VA MULTI-PART SWITCHER
 // ==========================================
-function openMovieModal(movie) {
-    const movieCode = movie.code || "101";
-    const downloadLink = (movie.downloadUrl && movie.downloadUrl.trim() !== "")
-        ? movie.downloadUrl
-        : `https://t.me/${BOT_USERNAME}?start=${movieCode}`;
-    const partText = (movie.part && movie.part.toString().trim() !== "") ? `${movie.part}-qism` : "";
+function openMovieModal(group, selectedPart) {
+    let activePart = selectedPart || group.parts[0] || group;
+    const updateModalContent = (part) => {
+        const movieCode = part.code || "101";
+        const downloadLink = (part.downloadUrl && part.downloadUrl.trim() !== "")
+            ? part.downloadUrl
+            : `https://t.me/${BOT_USERNAME}?start=${movieCode}`;
+        const partText = cleanPartText(part.part);
 
-    const fallbackPoster = "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=500";
-    const primaryPoster = movie.code ? `https://kino-portal-backend.onrender.com/api/movies/${movie.code}/image` : (movie.imageUrl || fallbackPoster);
-    const secondaryPoster = (movie.imageUrl && movie.imageUrl.trim() !== "") ? movie.imageUrl : fallbackPoster;
+        const fallbackPoster = "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=500";
+        const primaryPoster = part.code ? `https://kino-portal-backend.onrender.com/api/movies/${part.code}/image` : (part.imageUrl || fallbackPoster);
+        const secondaryPoster = (part.imageUrl && part.imageUrl.trim() !== "") ? part.imageUrl : fallbackPoster;
 
-    let mediaHtml = "";
-    if (movie.playerUrl && movie.playerUrl.trim() !== "") {
-        mediaHtml = `
-            <div class="modal-player-wrap" style="aspect-ratio:16/9; background:#000;">
-                <iframe src="${movie.playerUrl}" title="${movie.title}" style="width:100%; height:100%; border:none;" allowfullscreen></iframe>
+        let mediaHtml = "";
+        if (part.playerUrl && part.playerUrl.trim() !== "") {
+            mediaHtml = `
+                <div class="modal-player-wrap" style="aspect-ratio:16/9; background:#000;">
+                    <iframe src="${part.playerUrl}" title="${group.title}" style="width:100%; height:100%; border:none;" allowfullscreen></iframe>
+                </div>
+            `;
+        } else {
+            mediaHtml = `
+                <div style="width:100%; max-height:380px; overflow:hidden; border-radius:var(--radius-md); background:#141418; display:flex; justify-content:center; align-items:center; margin-bottom:16px;">
+                    <img src="${primaryPoster}" alt="${group.title}" style="width:100%; height:auto; max-height:380px; object-fit:contain;" onerror="if(this.dataset.triedSecondary === 'true') { this.src='${fallbackPoster}'; } else { this.dataset.triedSecondary = 'true'; this.src='${secondaryPoster}'; }">
+                </div>
+            `;
+        }
+
+        // Multi-part buttons html
+        let multipartHtml = "";
+        if (group.parts && group.parts.length > 1) {
+            multipartHtml = `
+                <div class="multipart-section">
+                    <span class="multipart-label"><i class="fa-solid fa-list-ul"></i> Qismlar:</span>
+                    <div class="multipart-grid">
+                        ${group.parts.map((p, idx) => `
+                            <button class="multipart-btn ${p.code === part.code ? 'active' : ''}" data-code="${p.code}">
+                                ${p.part ? `${p.part}-qism` : `${idx + 1}-qism`}
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        modalBody.innerHTML = `
+            ${mediaHtml}
+            <div class="modal-details">
+                <div class="code-copy-row">
+                    <h3>${group.title || "Nomsiz kino"}</h3>
+                    <button class="copy-code-btn" id="copyCodeBtn" data-code="${movieCode}">
+                        <i class="fa-solid fa-copy"></i> #${movieCode} nusxalash
+                    </button>
+                </div>
+                ${multipartHtml}
+                <div class="modal-tags">
+                    <span class="modal-tag"><i class="fa-solid fa-film"></i> ${partText || part.genre || "Kino"}</span>
+                    <span class="modal-tag"><i class="fa-solid fa-language"></i> ${part.language || "O'zbekcha"}</span>
+                    <span class="modal-tag"><i class="fa-solid fa-globe"></i> ${part.country || "Xalqaro"}</span>
+                    <span class="modal-tag"><i class="fa-solid fa-star" style="color:var(--accent-gold)"></i> ${part.rating || "8.5"}</span>
+                </div>
+                <p class="modal-desc">${part.description || group.description || "Tavsif mavjud emas."}</p>
+                <div class="modal-actions">
+                    <a href="${downloadLink}" target="_blank" rel="noopener noreferrer" class="btn-watch-tg" id="tgBotBtn">
+                        <i class="fa-brands fa-telegram"></i> Telegramda yuklab olish (@${BOT_USERNAME})
+                    </a>
+                </div>
             </div>
         `;
-    } else {
-        mediaHtml = `
-            <div style="width:100%; max-height:380px; overflow:hidden; border-radius:var(--radius-md); background:#141418; display:flex; justify-content:center; align-items:center; margin-bottom:16px;">
-                <img src="${primaryPoster}" alt="${movie.title}" style="width:100%; height:auto; max-height:380px; object-fit:contain;" onerror="if(this.dataset.triedSecondary === 'true') { this.src='${fallbackPoster}'; } else { this.dataset.triedSecondary = 'true'; this.src='${secondaryPoster}'; }">
-            </div>
-        `;
-    }
 
-    modalBody.innerHTML = `
-        ${mediaHtml}
-        <div class="modal-details">
-            <h3>${movie.title || "Nomsiz kino"} <span style="color:var(--accent-red); font-size:14px;">(#${movieCode})</span></h3>
-            <div class="modal-tags">
-                <span class="modal-tag"><i class="fa-solid fa-film"></i> ${movie.genre || "Kino"}</span>
-                ${partText ? `<span class="modal-tag" style="background-color: var(--telegram-blue); color: #fff;"><i class="fa-solid fa-puzzle-piece"></i> ${partText}</span>` : ''}
-                <span class="modal-tag"><i class="fa-solid fa-language"></i> ${movie.language || "O'zbekcha"}</span>
-                <span class="modal-tag"><i class="fa-solid fa-globe"></i> ${movie.country || "Xalqaro"}</span>
-                <span class="modal-tag"><i class="fa-solid fa-star" style="color:var(--accent-gold)"></i> ${movie.rating || "8.5"}</span>
-            </div>
-            <p class="modal-desc">${movie.description || "Tavsif mavjud emas."}</p>
-            <div class="modal-actions">
-                <a href="${downloadLink}" target="_blank" rel="noopener noreferrer" class="btn-watch-tg" id="tgBotBtn">
-                    <i class="fa-brands fa-telegram"></i> Botdan Yuklab Olish (@${BOT_USERNAME})
-                </a>
-            </div>
-        </div>
-    `;
-
-    // Direct Link handler
-    const tgBotBtn = document.getElementById("tgBotBtn");
-    if (tgBotBtn) {
-        tgBotBtn.addEventListener("click", () => {
-            triggerAdsterraDirectLink();
+        // Bind part switcher buttons
+        const multipartBtns = modalBody.querySelectorAll(".multipart-btn");
+        multipartBtns.forEach(btn => {
+            btn.addEventListener("click", () => {
+                const code = btn.getAttribute("data-code");
+                const nextPart = group.parts.find(p => p.code === code);
+                if (nextPart) {
+                    updateModalContent(nextPart);
+                }
+            });
         });
-    }
+
+        // Bind copy code button
+        const copyBtn = document.getElementById("copyCodeBtn");
+        if (copyBtn) {
+            copyBtn.addEventListener("click", () => {
+                const codeToCopy = copyBtn.getAttribute("data-code");
+                copyToClipboard(codeToCopy, `#${codeToCopy} kodi nusxalandi!`);
+            });
+        }
+
+        // Direct Link handler
+        const tgBotBtn = document.getElementById("tgBotBtn");
+        if (tgBotBtn) {
+            tgBotBtn.addEventListener("click", () => {
+                triggerAdsterraDirectLink();
+            });
+        }
+    };
+
+    updateModalContent(activePart);
 
     movieModal.classList.add("active");
     document.body.style.overflow = "hidden";
@@ -351,7 +615,7 @@ document.addEventListener("keydown", (e) => {
 });
 
 // ==========================================
-// 7. REKLAMA BANNERINI AVTOMATIK ANIQLASH VA KO'RSATISH
+// 9. REKLAMA BANNERINI AVTOMATIK ANIQLASH VA KO'RSATISH
 // ==========================================
 function observeAdBanner() {
     const adContainer = document.querySelector(".ad-container-top");
@@ -391,10 +655,9 @@ function observeAdBanner() {
 }
 
 // ==========================================
-// 8. ISHGA TUSHIRISH VA POLLING (30 SONIYA)
+// 10. ISHGA TUSHIRISH VA POLLING (30 SONIYA)
 // ==========================================
 document.addEventListener("DOMContentLoaded", () => {
-    // AOS Initialize
     if (typeof AOS !== 'undefined') {
         AOS.init({
             duration: 600,
@@ -404,10 +667,8 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Dastlabki yuklash
+    updateFavCount();
     fetchMoviesFromApi();
-
-    // Reklama bannerini kuzatish va ko'rsatish
     observeAdBanner();
 
     // Har 30 soniyada fonda avtomatik yangilash (polling)
