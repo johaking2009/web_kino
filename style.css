@@ -168,13 +168,16 @@ button {
    Ad Containers
    ========================================== */
 .ad-container-top {
-    margin: 12px auto;
+    margin: 10px auto 16px auto;
     text-align: center;
     display: none;
     justify-content: center;
     align-items: center;
     overflow: hidden;
     max-width: 100%;
+    border: none !important;
+    background: transparent !important;
+    outline: none !important;
 }
 
 .ad-container-native {
@@ -186,8 +189,10 @@ button {
 }
 
 .ad-placeholder {
-    background: transparent;
-    border: none;
+    background: transparent !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
     padding: 0;
     margin: 0 auto;
     display: inline-flex;
