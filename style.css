@@ -173,12 +173,14 @@ button {
     display: none;
     justify-content: center;
     align-items: center;
-    overflow: hidden;
+    overflow-x: auto;
+    overflow-y: hidden;
     width: 100%;
     max-width: 1100px;
     border: none !important;
     background: transparent !important;
     outline: none !important;
+    -webkit-overflow-scrolling: touch;
 }
 
 .ad-container-native {
