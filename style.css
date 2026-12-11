@@ -421,32 +421,39 @@ button {
     border: var(--glass-border);
 }
 
-/* Movie Grid Base */
+/* Movie Grid Base (iOS Glass Container) */
 .movie-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
+    gap: 14px;
+    background: rgba(18, 18, 26, 0.4);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
 }
 
 .movie-card {
-    background: rgba(30, 95, 53, 0.75);
+    background: var(--glass-card);
     backdrop-filter: blur(16px) saturate(160%);
     -webkit-backdrop-filter: blur(16px) saturate(160%);
     border-radius: var(--radius-md);
     overflow: hidden;
-    border: 1px solid rgba(46, 160, 67, 0.35);
+    border: var(--glass-border);
     transition: var(--transition);
     display: flex;
     flex-direction: column;
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
-    color: #ffffff;
+    color: var(--text-main);
 }
 
 .movie-card:hover {
     transform: translateY(-4px);
-    border-color: rgba(46, 160, 67, 0.75);
-    box-shadow: 0 12px 40px rgba(46, 160, 67, 0.3);
-    background-color: rgba(36, 115, 64, 0.85);
+    border-color: rgba(36, 161, 222, 0.45);
+    box-shadow: 0 12px 40px rgba(36, 161, 222, 0.18);
+    background-color: var(--glass-card-hover);
 }
 
 .movie-poster-wrap {
@@ -545,7 +552,7 @@ button {
     font-size: 13px;
     font-weight: 600;
     margin-bottom: 4px;
-    color: #ffffff;
+    color: var(--text-main);
     display: -webkit-box;
     -webkit-line-clamp: 1;
     -webkit-box-orient: vertical;
@@ -557,12 +564,12 @@ button {
     align-items: center;
     justify-content: space-between;
     font-size: 11px;
-    color: #e6f4ea;
+    color: var(--text-muted);
 }
 
 .movie-genre {
-    background-color: rgba(255, 255, 255, 0.12);
-    color: #e6f4ea;
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--text-muted);
     padding: 2px 6px;
     border-radius: 4px;
 }
