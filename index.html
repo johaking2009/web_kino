@@ -67,53 +67,55 @@
 
     <!-- Main Content -->
     <main class="container main-content">
-        <!-- Genre Filters -->
-        <section class="genres-section" data-aos="fade-up" data-aos-duration="600" data-aos-delay="100">
-            <div class="genres-scroll" id="genreFilters">
-                <button class="genre-btn active" data-genre="Barchasi">Barchasi</button>
-                <button class="genre-btn" data-genre="Jangari">Jangari</button>
-                <button class="genre-btn" data-genre="Fantastika">Fantastika</button>
-                <button class="genre-btn" data-genre="Drama">Drama</button>
-                <button class="genre-btn" data-genre="Komediya">Komediya</button>
-                <button class="genre-btn" data-genre="Seriallar">Seriallar</button>
-            </div>
-        </section>
-
-        <!-- Controls Section: Quick Filters & Sorting -->
-        <section class="controls-section" data-aos="fade-up" data-aos-duration="600" data-aos-delay="150">
-            <div class="controls-row">
-                <div class="quick-filters" id="quickFilters">
-                    <button class="quick-btn active" data-filter="all">Barchasi</button>
-                    <button class="quick-btn" data-filter="uzbek">O'zbekcha</button>
-                    <button class="quick-btn" data-filter="russian">Ruscha</button>
-                    <button class="quick-btn" data-filter="hd">HD / 4K</button>
+        <div class="portal-glass-wrapper" data-aos="fade-up" data-aos-duration="600">
+            <!-- Genre Filters -->
+            <section class="genres-section">
+                <div class="genres-scroll" id="genreFilters">
+                    <button class="genre-btn active" data-genre="Barchasi">Barchasi</button>
+                    <button class="genre-btn" data-genre="Jangari">Jangari</button>
+                    <button class="genre-btn" data-genre="Fantastika">Fantastika</button>
+                    <button class="genre-btn" data-genre="Drama">Drama</button>
+                    <button class="genre-btn" data-genre="Komediya">Komediya</button>
+                    <button class="genre-btn" data-genre="Seriallar">Seriallar</button>
                 </div>
-                <div class="sort-box">
-                    <select id="sortSelect" class="sort-select">
-                        <option value="latest">🔥 Eng yangilari</option>
-                        <option value="downloads">📥 Ko'p yuklanganlari</option>
-                        <option value="rating">⭐ Reyting bo'yicha</option>
-                    </select>
+            </section>
+
+            <!-- Controls Section: Quick Filters & Sorting -->
+            <section class="controls-section">
+                <div class="controls-row">
+                    <div class="quick-filters" id="quickFilters">
+                        <button class="quick-btn active" data-filter="all">Barchasi</button>
+                        <button class="quick-btn" data-filter="uzbek">O'zbekcha</button>
+                        <button class="quick-btn" data-filter="russian">Ruscha</button>
+                        <button class="quick-btn" data-filter="hd">HD / 4K</button>
+                    </div>
+                    <div class="sort-box">
+                        <select id="sortSelect" class="sort-select">
+                            <option value="latest">🔥 Eng yangilari</option>
+                            <option value="downloads">📥 Ko'p yuklanganlari</option>
+                            <option value="rating">⭐ Reyting bo'yicha</option>
+                        </select>
+                    </div>
                 </div>
-            </div>
-        </section>
+            </section>
 
-        <!-- Movies Section -->
-        <section class="movies-section">
-            <div class="section-title" data-aos="fade-right" data-aos-duration="600">
-                <h2 id="sectionHeading"><i class="fa-solid fa-fire text-accent"></i> Ommabop Kinolar va Seriallar</h2>
-                <span id="movieCount" class="movie-count">0 ta kino</span>
-            </div>
+            <!-- Movies Section -->
+            <section class="movies-section">
+                <div class="section-title">
+                    <h2 id="sectionHeading"><i class="fa-solid fa-fire text-accent"></i> Ommabop Kinolar va Seriallar</h2>
+                    <span id="movieCount" class="movie-count">0 ta kino</span>
+                </div>
 
-            <div class="movie-grid" id="movieGrid">
-                <!-- Movie cards dynamically injected via script.js -->
-            </div>
+                <div class="movie-grid" id="movieGrid">
+                    <!-- Movie cards dynamically injected via script.js -->
+                </div>
 
-            <div id="noResults" class="no-results" style="display: none;">
-                <i class="fa-solid fa-face-sad-tear"></i>
-                <p>Hech qanday kino topilmadi. Boshqa so'z bilan izlab ko'ring!</p>
-            </div>
-        </section>
+                <div id="noResults" class="no-results" style="display: none;">
+                    <i class="fa-solid fa-face-sad-tear"></i>
+                    <p>Hech qanday kino topilmadi. Boshqa so'z bilan izlab ko'ring!</p>
+                </div>
+            </section>
+        </div>
 
         <!-- ADSTERRA_NATIVE_BANNER -->
         <div class="ad-container-native" data-aos="fade-up" data-aos-duration="600" style="margin: 30px auto; text-align: center;">
