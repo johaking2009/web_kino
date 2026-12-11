@@ -878,6 +878,21 @@ button {
     color: #fff;
 }
 
+/* Ads Side-by-Side Grid */
+.ads-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin: 30px auto;
+    max-width: 100%;
+}
+
+@media (max-width: 768px) {
+    .ads-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
 .modal-tags {
     display: flex;
     gap: 8px;
